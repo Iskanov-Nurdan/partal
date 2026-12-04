@@ -1,0 +1,64 @@
+name: oshtu_portal
+description: Мобильный клиент портала ОшТУ (информационная система AVN).
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Навигация
+  go_router: ^16.2.0
+  # Состояние
+  flutter_riverpod: ^3.0.0
+  # Сеть
+  dio: ^5.9.0
+  retrofit: ^4.7.0
+  # Модели
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  # Хранилища
+  flutter_secure_storage: ^9.2.4
+  hive: ^2.2.3
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3
+  # Локализация (версию intl задаёт flutter_localizations)
+  intl: any
+  # UI
+  shimmer: ^3.0.0
+  lucide_icons_flutter: ^4.0.5
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.7.0
+  freezed: ^3.2.0
+  json_serializable: ^6.11.0
+  retrofit_generator: ^10.0.0
+
+flutter:
+  uses-material-design: true
+  # Генерация локализаций из lib/core/i18n/arb (см. l10n.yaml)
+  generate: true
+
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

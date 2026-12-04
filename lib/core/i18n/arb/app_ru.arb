@@ -1,0 +1,483 @@
+{
+  "@@locale": "ru",
+  "appTitle": "ОшТУ Портал",
+  "universityName": "Ошский технологический университет",
+  "universityShort": "ОшТУ",
+  "loginTitle": "Вход",
+  "loginSubtitle": "Логин и пароль — те же, что на портале UNIVER+",
+  "loginField": "Логин",
+  "passwordField": "Пароль",
+  "loginButton": "Войти",
+  "showPassword": "Показать пароль",
+  "hidePassword": "Скрыть пароль",
+  "fieldRequired": "Обязательное поле",
+  "captchaTitle": "Код с картинки",
+  "captchaField": "Введите код",
+  "captchaRefresh": "Другая картинка",
+  "demoHint": "Демо-режим: student / student или teacher / teacher",
+  "sessionExpired": "Сессия истекла, войдите снова",
+  "language": "Язык",
+  "langRu": "Русский",
+  "langKy": "Кыргызча",
+  "theme": "Тема",
+  "themeSystem": "Как в системе",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "errorNetwork": "Нет подключения к интернету",
+  "errorPortal": "Портал временно недоступен, попробуйте позже",
+  "errorInvalidCredentials": "Неверный логин или пароль",
+  "errorInvalidCaptcha": "Неверный код с картинки",
+  "errorInvalidOldPassword": "Текущий пароль указан неверно",
+  "errorUnauthorized": "Сессия истекла, войдите снова",
+  "errorServer": "Ошибка сервера ({code})",
+  "@errorServer": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "errorUnknown": "Что-то пошло не так",
+  "retry": "Повторить",
+  "emptyTitle": "Здесь пока пусто",
+  "notFound": "Не найдено",
+  "offlineBanner": "Нет сети. Данные от {date}",
+  "@offlineBanner": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotOpenLink": "Не удалось открыть ссылку",
+  "navHome": "Главная",
+  "navSchedule": "Расписание",
+  "navGrades": "Оценки",
+  "navNews": "Новости",
+  "navProfile": "Профиль",
+  "navJournal": "Журнал",
+  "welcome": "Добро пожаловать!",
+  "nextLesson": "Ближайшая пара",
+  "noUpcomingLessons": "На этой неделе пар больше нет",
+  "session": "Сессия",
+  "academicPerformance": "Успеваемость",
+  "openGradebook": "Зачётка",
+  "details": "Подробнее",
+  "services": "Сервисы",
+  "latestNews": "Объявления",
+  "all": "Все",
+  "semesterInProgress": "Идёт семестр",
+  "modulesSet": "Модуль 1: {done} из {total}",
+  "@modulesSet": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "subjectsCount": "{count, plural, one{{count} предмет} few{{count} предмета} many{{count} предметов} other{{count} предмета}}",
+  "@subjectsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noAdmissionCount": "Без допуска: {count}",
+  "@noAdmissionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admissionTitle": "Допуск к сессии",
+  "admissionYes": "Допущен",
+  "admissionNo": "Не допущен",
+  "admissionAcademic": "Академический допуск",
+  "admissionContract": "Допуск по контракту",
+  "admissionOpen": "Есть",
+  "admissionClosed": "Нет",
+  "admissionReason": "Причина",
+  "openContract": "Открыть контракт",
+  "thisWeek": "Эта неделя",
+  "today": "Сегодня",
+  "yesterday": "Вчера",
+  "prevWeek": "Предыдущая неделя",
+  "nextWeek": "Следующая неделя",
+  "noLessons": "Пар нет",
+  "noLessonsHint": "В этот день занятий по расписанию нет",
+  "lessonNow": "Идёт сейчас",
+  "lessonNowLeft": "Идёт сейчас · ещё {minutes} мин",
+  "@lessonNowLeft": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "startsInMinutes": "Через {minutes} мин",
+  "@startsInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAt": "Сегодня в {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tomorrowAt": "Завтра в {time}",
+  "@tomorrowAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "breakMinutes": "Перерыв · {minutes} мин",
+  "@breakMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pairNumber": "{n} пара",
+  "@pairNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pairRange": "{from}–{to} пары",
+  "@pairRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "subgroup": "{n} подгруппа",
+  "@subgroup": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "weekOdd": "Числитель",
+  "weekEven": "Знаменатель",
+  "room": "ауд. {room}",
+  "@room": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonLecture": "Лекция",
+  "lessonPractice": "Практика",
+  "lessonLab": "Лабораторная",
+  "lessonOther": "Занятие",
+  "gradesTitle": "Успеваемость",
+  "noSemesters": "Нет данных о семестрах",
+  "noDisciplines": "В этом семестре нет предметов",
+  "module1": "Модуль 1",
+  "module2": "Модуль 2",
+  "examScore": "Экзамен",
+  "totalScoreShort": "итог",
+  "noFinalGrade": "Итога пока нет",
+  "noAdmissionNb": "Нет допуска (НБ)",
+  "averageTotal": "Средний итоговый балл",
+  "finalsSet": "Итоги выставлены",
+  "noAdmissionShort": "Без допуска",
+  "contractTitle": "Контракт",
+  "contractRemaining": "Осталось оплатить",
+  "contractPaid": "Контракт оплачен",
+  "paidInFull": "Оплачено",
+  "contractSum": "Сумма контракта",
+  "contractPaidSum": "Оплачено",
+  "paidPercent": "Оплачено {percent}%",
+  "@paidPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "paymentHistory": "История платежей",
+  "noPayments": "Платежей пока нет",
+  "payment": "Платёж",
+  "contractNote": "Данные бухгалтерии ОшТУ. Оплата — по реквизитам вуза, в приложении платежей нет.",
+  "currencySom": "сом",
+  "teachersTitle": "Преподаватели",
+  "noTeachers": "Список преподавателей пуст",
+  "call": "Позвонить",
+  "writeEmail": "Написать",
+  "groupTitle": "Моя группа",
+  "noClassmates": "В группе нет студентов",
+  "thisIsYou": "Это вы",
+  "studentsCount": "{count, plural, one{{count} студент} few{{count} студента} many{{count} студентов} other{{count} студента}}",
+  "@studentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "elearningTitle": "Эл. обучение",
+  "materialsCount": "{count, plural, =0{нет материалов} one{{count} материал} few{{count} материала} many{{count} материалов} other{{count} материала}}",
+  "@materialsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noMaterials": "Материалов пока нет",
+  "noMaterialsHint": "Преподаватель ещё не загрузил файлы по этому предмету",
+  "download": "Скачать",
+  "fileUnavailable": "Файл недоступен в демо-режиме",
+  "testsTitle": "Тесты",
+  "noTests": "Доступных тестов нет",
+  "testAvailable": "Доступен",
+  "testUpcoming": "Скоро",
+  "testFinished": "Пройден",
+  "minutesShort": "{minutes} мин",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "questionsCount": "{count, plural, one{{count} вопрос} few{{count} вопроса} many{{count} вопросов} other{{count} вопроса}}",
+  "@questionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openOnPortal": "Открыть на портале",
+  "testOnPortalHint": "Тест проходится на портале UNIVER+. Результат появится здесь.",
+  "newsTitle": "Объявления",
+  "announcement": "Объявление",
+  "noAnnouncements": "Объявлений пока нет",
+  "important": "Важно",
+  "messagesTitle": "Сообщения",
+  "message": "Сообщение",
+  "noMessages": "Сообщений нет",
+  "replyOnPortalHint": "Ответить можно на портале UNIVER+.",
+  "unreadCount": "{count, plural, one{{count} непрочитанное} few{{count} непрочитанных} many{{count} непрочитанных} other{{count} непрочитанного}}",
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noUnread": "Нет новых сообщений",
+  "journalTitle": "Электронный журнал",
+  "noSubjects": "В этом семестре нет предметов",
+  "journalTab": "Журнал",
+  "vedomostTab": "Ведомость",
+  "journalViewOnly": "Только просмотр. Отметки выставляются на портале.",
+  "vedomostViewOnly": "Только просмотр. Ведомость заполняется на портале.",
+  "noJournalLessons": "Занятий в журнале пока нет",
+  "noStudents": "В группе нет студентов",
+  "journalAttendance": "Присутствовали {present} из {total}",
+  "@journalAttendance": {
+    "placeholders": {
+      "present": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "otrabotkiTitle": "Отработки НБ",
+  "noOtrabotki": "Отработок нет",
+  "otrabotkaPending": "Ожидает",
+  "otrabotkaDone": "Отработано",
+  "missedOn": "Пропуск {date}",
+  "@missedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "doneOn": "отработано {date}",
+  "@doneOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "resourcesTitle": "Мои эл. ресурсы",
+  "onPortal": "Работа ППС",
+  "portalAttestation": "Аттестация",
+  "portalScience": "Научная деятельность",
+  "portalTests": "Создание тестов",
+  "portalReports": "Отчёты",
+  "roleStudent": "Студент",
+  "roleTeacher": "Преподаватель",
+  "personalData": "Личные данные",
+  "recordBook": "Номер зачётки",
+  "faculty": "Институт / факультет",
+  "department": "Направление",
+  "chair": "Кафедра",
+  "group": "Группа",
+  "courseNumber": "{course} курс",
+  "@courseNumber": {
+    "placeholders": {
+      "course": {
+        "type": "int"
+      }
+    }
+  },
+  "academicYearLabel": "Учебный год",
+  "email": "Эл. почта",
+  "phone": "Телефон",
+  "settings": "Настройки",
+  "changePassword": "Сменить пароль",
+  "changePasswordHint": "Пароль меняется и на портале UNIVER+. Не короче {min} символов.",
+  "@changePasswordHint": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "oldPassword": "Текущий пароль",
+  "newPassword": "Новый пароль",
+  "repeatPassword": "Повторите новый пароль",
+  "passwordTooShort": "Не короче {min} символов",
+  "@passwordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordSameAsOld": "Новый пароль совпадает с текущим",
+  "passwordsDontMatch": "Пароли не совпадают",
+  "passwordChanged": "Пароль изменён",
+  "openPortal": "Открыть портал",
+  "logout": "Выйти",
+  "logoutConfirm": "Выйти из аккаунта?",
+  "logoutHint": "Сохранённые на устройстве данные будут удалены.",
+  "cancel": "Отмена",
+  "save": "Сохранить",
+  "myQuestionnaire": "Моя анкета",
+  "ratingPps": "Рейтинг ППС",
+  "ratingKafedra": "Рейтинг кафедр",
+  "noCriteria": "Критерии на этот учебный год не заданы",
+  "totalBall": "Итоговый балл",
+  "approved": "Утверждено",
+  "notApproved": "Не утверждено",
+  "occupationCategory": "Категория должности",
+  "coef": "коэф.",
+  "noRating": "Рейтинг пока не сформирован",
+  "myTestsTab": "Мои тесты",
+  "testSessionsTab": "Сеансы",
+  "noTestSessions": "Сеансов тестирования нет",
+  "inArchive": "В архиве",
+  "noThemes": "В тесте нет тем",
+  "noQuestions": "В теме нет вопросов",
+  "noReports": "Доступных отчётов нет",
+  "reportUnavailable": "Ссылка на отчёт недоступна в демо-режиме",
+  "additionalBall": "Дополнительно: {ball}",
+  "@additionalBall": {
+    "placeholders": {
+      "ball": {
+        "type": "String"
+      }
+    }
+  },
+  "questionNumber": "Вопрос {n}",
+  "@questionNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "criteriaEditHint": "Нажмите на пункт, чтобы отметить его или изменить.",
+  "criteriaLocked": "Анкета утверждена — изменения запрещены.",
+  "criteriaItem": "Пункт анкеты",
+  "itemDone": "Выполнено",
+  "chooseVariant": "Вариант",
+  "enterNumber": "Количество N",
+  "proofs": "Подтверждение",
+  "addLink": "Добавить ссылку",
+  "proofRequiredHint": "Для этого пункта обязателен документ или ссылка.",
+  "noProofs": "Документов и ссылок нет",
+  "filesOnPortalHint": "Документы-файлы загружаются на портале; здесь можно добавить ссылку.",
+  "variantRequired": "Выберите вариант из списка",
+  "proofRequired": "Добавление документа или ссылки обязательно",
+  "linkTitle": "Название ссылки",
+  "linkUrl": "URL ссылка",
+  "linkTitleRequired": "Введите название ссылки",
+  "linkUrlRequired": "Введите URL ссылку",
+  "linkAdded": "Ссылка добавлена",
+  "saved": "Сохранено",
+  "delete": "Удалить",
+  "edit": "Изменить",
+  "deleteConfirm": "Удалить запись?",
+  "newTest": "Новый тест",
+  "editTest": "Изменить тест",
+  "testName": "Название теста",
+  "testNameRequired": "Введите название теста",
+  "note": "Примечание",
+  "createdOn": "Дата создания",
+  "newTheme": "Новая тема",
+  "editTheme": "Изменить тему",
+  "themeName": "Название темы",
+  "themeNameRequired": "Введите название темы",
+  "newQuestion": "Новый вопрос",
+  "editQuestion": "Вопрос",
+  "questionText": "Вопрос",
+  "answersHint": "Заполните варианты ответа и отметьте правильный.",
+  "rightAnswerRequired": "Отметьте правильный ответ",
+  "numberRange": "Количество должно быть от 1 до {max}",
+  "@numberRange": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "answerRequired": "Введите ответ {n}",
+  "@answerRequired": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "answerN": "Ответ {n}",
+  "@answerN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
+}

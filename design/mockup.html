@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОшТУ UNIVER+ — макет</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --brand:#005E82;--brand-soft:#E6F1F5;--bg:#F7F7F7;--card:#FFFFFF;--muted:#F2F2F2;--border:#EBEBEB;
+  --text:#222222;--text2:#717171;--ok:#168A55;--ok-soft:#E7F5EE;--warn:#8A5D00;--warn-soft:#FDF4E0;
+  --err:#B4232F;--err-soft:#FCEBED;--canvas:#E4E7EA;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);font-family:Inter,system-ui,sans-serif;color:var(--text)}
+h1.row{font-size:40px;font-weight:700;margin:48px 40px 20px}
+.row-wrap{display:flex;gap:56px;flex-wrap:wrap;padding:0 40px 24px;align-items:flex-start}
+.frame{display:flex;flex-direction:column;gap:10px}
+.frame>.cap{font-size:14px;font-weight:600;color:#555}
+.phone{width:390px;min-height:844px;background:var(--bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.10);border:8px solid #111}
+.scr{flex:1;display:flex;flex-direction:column;gap:24px;padding:20px 20px 28px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2{margin:0;font-size:18px;font-weight:700}
+.title{font-size:26px;font-weight:700;margin:0}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline}
+.link{color:var(--brand);font-size:14px;font-weight:600;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.col{display:flex;flex-direction:column}
+.rowf{display:flex;align-items:center}
+.sub{font-size:13px;color:var(--text2)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.b-err{background:var(--err-soft);color:var(--err)}.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}.b-acc{background:var(--brand-soft);color:var(--brand)}
+.b-neu{background:var(--muted);color:var(--text2)}
+.bar{height:8px;border-radius:4px;background:var(--muted)}.bar>div{height:8px;border-radius:4px;background:var(--brand)}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:500;text-align:center;color:var(--text);text-decoration:none}
+.iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--border);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.dot{position:absolute;top:6px;right:6px;min-width:16px;height:16px;border-radius:8px;background:#C42B3A;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.avatar{width:48px;height:48px;border-radius:24px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none}
+.nav{height:82px;padding-bottom:20px;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text2);font-size:11px;font-weight:500}
+.nav a.on{color:var(--brand);font-weight:600}
+.nav .i{width:23px;height:23px}
+.top{display:flex;align-items:center;gap:8px}
+.chips{display:flex;gap:8px;overflow:hidden}
+.chip{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-top:1px solid var(--border)}
+.kv:first-child{border-top:0}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.field input{height:52px;border:1px solid var(--border);border-radius:14px;padding:0 16px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
+.btn{height:54px;border-radius:14px;border:0;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:600}
+.btn2{height:50px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text);font:inherit;font-size:15px;font-weight:600}
+.menu{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--border);font-size:15px}
+.menu:first-child{border-top:0}
+.menu .end{margin-left:auto;color:var(--text2);font-size:14px;display:flex;align-items:center;gap:4px}
+table{border-collapse:collapse;font-size:13px}
+th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-weight:600;color:var(--text2);font-size:12px}
+td.n,th.n{text-align:left;position:sticky;left:0;background:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="nb" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 8h4M12 12h4"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></symbol>
+  <symbol id="msg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.1-4.6A9 9 0 1 1 21 12z"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2L7 22l5-3 5 3-1.2-8.8"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4 19a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3L14 8V2"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/></symbol>
+</svg>
+
+<h1 class="row">Студент</h1>
+<div class="row-wrap">
+
+<!-- ВХОД -->
+<div class="frame"><span class="cap">Вход</span>
+<div class="phone" style="background:#fff">
+  <div class="scr" style="padding:28px 24px;gap:28px">
+    <div class="rowf" style="justify-content:flex-end">
+      <div class="chips" style="background:var(--muted);border-radius:999px;padding:3px;gap:2px">
+        <span class="chip on" style="padding:6px 12px;font-size:13px">РУ</span>
+        <span class="chip" style="padding:6px 12px;font-size:13px;border-color:transparent;background:transparent">КЫ</span>
+      </div>
+    </div>
+    <div class="col" style="align-items:center;gap:14px;margin-top:12px">
+      <div style="width:76px;height:76px;border-radius:22px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center"><svg class="i" style="width:40px;height:40px"><use href="#cap"/></svg></div>
+      <div class="col" style="align-items:center;gap:4px">
+        <span style="font-size:24px;font-weight:700">ОшТУ UNIVER+</span>
+        <span class="sub" style="font-size:15px">Вход по учётной записи портала</span>
+      </div>
+    </div>
+    <div class="col" style="gap:16px">
+      <label class="field">Логин<input value="student"></label>
+      <label class="field">Пароль<input type="password" value="student"></label>
+      <div class="field">Код с картинки
+        <div class="rowf" style="gap:10px">
+          <div style="flex:1;height:52px;border-radius:14px;background:repeating-linear-gradient(135deg,#EEF3F5 0 6px,#E2EAEE 6px 12px);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;letter-spacing:6px;color:#3A4A52;font-style:italic">4 7 1 9</div>
+          <button class="iconbtn" aria-label="Обновить капчу" style="border-radius:14px;width:52px;height:52px"><svg class="i"><use href="#refresh"/></svg></button>
+        </div>
+        <input placeholder="Введите цифры" inputmode="numeric">
+      </div>
+    </div>
+    <button class="btn">Войти</button>
+    <span class="sub" style="text-align:center;margin-top:auto">Забыли пароль? Обратитесь в деканат</span>
+  </div>
+</div></div>
+
+<!-- ГЛАВНАЯ -->
+<div class="frame"><span class="cap">Главная</span>
+<div class="phone">
+  <div class="scr">
+    <div class="rowf" style="gap:12px">
+      <div class="avatar">НА</div>
+      <div class="col" style="flex:1;gap:2px"><span class="sub" style="font-size:14px">Добрый день,</span><span style="font-size:20px;font-weight:700">Нурбек</span></div>
+      <button class="iconbtn" aria-label="Сообщения"><svg class="i"><use href="#bell"/></svg><span class="dot">2</span></button>
+    </div>
+
+    <div style="background:var(--brand);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <div class="rowf" style="justify-content:space-between">
+        <span style="font-size:13px;font-weight:600;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px">Сейчас · 2 пара</span>
+        <span style="font-size:14px;font-weight:600">09:50 – 11:10</span>
+      </div>
+      <div class="col" style="gap:6px"><span style="font-size:21px;font-weight:700">Веб-программирование</span><span style="font-size:14px;opacity:.88">Лекция · Кадырова Н. С.</span></div>
+      <div class="rowf" style="gap:8px;font-size:14px"><svg class="i" style="width:18px;height:18px"><use href="#pin"/></svg>Ауд. 305</div>
+      <div class="col" style="gap:6px">
+        <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.22)"><div style="width:58%;height:6px;border-radius:3px;background:#fff"></div></div>
+        <span style="font-size:12px;opacity:.88">До конца 34 мин · далее Программная инженерия</span>
+      </div>
+    </div>
+
+    <div class="sec"><h2>Сессия</h2>
+      <div class="card col" style="gap:12px">
+        <div class="rowf" style="gap:12px">
+          <div class="ico" style="background:var(--warn-soft);color:var(--warn)"><svg class="i"><use href="#alert"/></svg></div>
+          <div class="col" style="gap:2px"><span style="font-size:16px;font-weight:600">Допуск под вопросом</span><span class="sub">Нужно закрыть 1 предмет</span></div>
+        </div>
+        <div><div class="kv"><span>Академический</span><span style="color:var(--warn);font-weight:600">НБ: Философия</span></div>
+        <div class="kv"><span>Контракт</span><span style="color:var(--ok);font-weight:600">Допущен</span></div></div>
+      </div>
+    </div>
+
+    <div class="sec"><div class="sec-h"><h2>Успеваемость</h2><a class="link" href="#">Зачётка</a></div>
+      <div class="card rowf" style="gap:12px;padding:20px">
+        <div class="col" style="flex:1;gap:4px"><span class="sub" style="font-size:14px">Семестр идёт</span><span style="font-size:22px;font-weight:700">Модули: 6 из 7</span><span class="sub">7 предметов</span></div>
+        <span class="badge b-err"><svg class="i" style="width:15px;height:15px"><use href="#alert"/></svg>1 без допуска</span>
+      </div>
+    </div>
+
+    <div class="sec"><div class="sec-h"><h2>Контракт</h2><a class="link" href="#">Подробнее</a></div>
+      <div class="card col" style="gap:12px;padding:20px">
+        <div class="rowf" style="justify-content:space-between;align-items:baseline"><span style="font-size:22px;font-weight:700">45 000 <span style="font-size:15px;font-weight:500;color:var(--text2)">из 68 000 сом</span></span><span style="font-size:14px;font-weight:600;color:var(--brand)">66%</span></div>
+        <div class="bar"><div style="width:66%"></div></div>
+        <span class="sub" style="font-size:14px">Осталось оплатить <b style="color:var(--text)">23 000 сом</b></span>
+      </div>
+    </div>
+
+    <div class="sec"><h2>Сервисы</h2>
+      <div class="grid3">
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#book"/></svg></span>Эл. обучение</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#clip"/></svg></span>Тесты</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#msg"/></svg></span>Сообщения</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#cap"/></svg></span>Преподаватели</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#users"/></svg></span>Моя группа</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#wallet"/></svg></span>Контракт</a>
+      </div>
+    </div>
+
+    <div class="sec"><div class="sec-h"><h2>Объявления</h2><a class="link" href="#">Все</a></div>
+      <div class="card col" style="gap:8px;padding:16px">
+        <div class="rowf" style="gap:8px"><span class="badge b-err">Важно</span><span class="sub" style="font-size:12px">Сегодня, 08:15 · Деканат</span></div>
+        <p style="margin:0;font-size:14px;line-height:1.45">[Текст объявления из ленты портала — первые три строки]</p>
+      </div>
+    </div>
+  </div>
+  <nav class="nav"><a class="on" href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a href="#"><svg class="i"><use href="#cap"/></svg>Оценки</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+<!-- РАСПИСАНИЕ -->
+<div class="frame"><span class="cap">Расписание</span>
+<div class="phone">
+  <div class="scr" style="gap:18px">
+    <div class="rowf" style="justify-content:space-between"><h1 class="title">Расписание</h1><span class="badge b-acc">Числитель</span></div>
+    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+      <div style="background:var(--brand);color:#fff;border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-size:12px;opacity:.85">Пн</span><span style="font-size:18px;font-weight:700">30</span></div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="sub" style="font-size:12px">Вт</span><span style="font-size:18px;font-weight:600">1</span></div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="sub" style="font-size:12px">Ср</span><span style="font-size:18px;font-weight:600">2</span></div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="sub" style="font-size:12px">Чт</span><span style="font-size:18px;font-weight:600">3</span></div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="sub" style="font-size:12px">Пт</span><span style="font-size:18px;font-weight:600">4</span></div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px"><span class="sub" style="font-size:12px">Сб</span><span style="font-size:18px;font-weight:600">5</span></div>
+    </div>
+    <span class="sub" style="font-size:14px">Понедельник, 30 ноября · 4 пары</span>
+
+    <div class="rowf" style="gap:12px;align-items:stretch">
+      <div class="col" style="width:46px;align-items:flex-end;gap:2px;padding-top:16px"><span style="font-size:14px;font-weight:600">08:00</span><span class="sub" style="font-size:12px">09:20</span></div>
+      <div class="card col" style="flex:1;gap:6px;padding:14px 16px;opacity:.6">
+        <span class="sub" style="font-size:12px">1 пара · Лабораторная</span><span style="font-size:16px;font-weight:600">Мобильная разработка</span><span class="sub">Ауд. 412 · Асанов Б. К.</span>
+      </div>
+    </div>
+    <div class="rowf" style="gap:12px;align-items:stretch">
+      <div class="col" style="width:46px;align-items:flex-end;gap:2px;padding-top:16px"><span style="font-size:14px;font-weight:700;color:var(--brand)">09:50</span><span class="sub" style="font-size:12px">11:10</span></div>
+      <div class="card col" style="flex:1;gap:6px;padding:14px 16px;border:2px solid var(--brand)">
+        <div class="rowf" style="justify-content:space-between"><span style="font-size:12px;color:var(--brand);font-weight:600">2 пара · Лекция</span><span class="badge b-acc" style="font-size:11px;padding:2px 8px">Сейчас</span></div>
+        <span style="font-size:16px;font-weight:600">Веб-программирование</span><span class="sub">Ауд. 305 · Кадырова Н. С.</span>
+      </div>
+    </div>
+    <div class="rowf" style="gap:12px;align-items:stretch">
+      <div class="col" style="width:46px;align-items:flex-end;gap:2px;padding-top:16px"><span style="font-size:14px;font-weight:600">11:30</span><span class="sub" style="font-size:12px">12:50</span></div>
+      <div class="card col" style="flex:1;gap:10px;padding:14px 16px">
+        <span class="sub" style="font-size:12px">3 пара · Практика · по подгруппам</span>
+        <div class="col" style="gap:2px"><div class="rowf" style="gap:6px"><span class="badge b-neu" style="font-size:11px;padding:2px 7px">1 подгр.</span><span style="font-size:15px;font-weight:600">Программная инженерия</span></div><span class="sub">Ауд. 210 · Мамытова Г. А.</span></div>
+        <div style="height:1px;background:var(--border)"></div>
+        <div class="col" style="gap:2px"><div class="rowf" style="gap:6px"><span class="badge b-neu" style="font-size:11px;padding:2px 7px">2 подгр.</span><span style="font-size:15px;font-weight:600">Машинное обучение</span></div><span class="sub">Ауд. 214 · Жээнбекова А. М.</span></div>
+      </div>
+    </div>
+    <div class="rowf" style="gap:12px;align-items:stretch">
+      <div class="col" style="width:46px;align-items:flex-end;gap:2px;padding-top:16px"><span style="font-size:14px;font-weight:600">13:30</span><span class="sub" style="font-size:12px">14:50</span></div>
+      <div class="card col" style="flex:1;gap:6px;padding:14px 16px">
+        <span class="sub" style="font-size:12px">4 пара · Практика</span><span style="font-size:16px;font-weight:600">Технический английский</span><span class="sub">Ауд. 118 · Осмонов Т. Ж.</span>
+      </div>
+    </div>
+  </div>
+  <nav class="nav"><a href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a class="on" href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a href="#"><svg class="i"><use href="#cap"/></svg>Оценки</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+<!-- ОЦЕНКИ -->
+<div class="frame"><span class="cap">Успеваемость (зачётка)</span>
+<div class="phone">
+  <div class="scr" style="gap:18px">
+    <h1 class="title">Успеваемость</h1>
+    <div class="chips"><span class="chip on">5 семестр</span><span class="chip">4 семестр</span><span class="chip">3 семестр</span></div>
+    <div class="card rowf" style="gap:16px">
+      <div class="col" style="flex:1;gap:2px"><span class="sub">Модули выставлены</span><span style="font-size:22px;font-weight:700">6 из 7</span></div>
+      <div style="width:1px;align-self:stretch;background:var(--border)"></div>
+      <div class="col" style="flex:1;gap:2px"><span class="sub">Без допуска</span><span style="font-size:22px;font-weight:700;color:var(--err)">1</span></div>
+    </div>
+
+    <div class="card col" style="gap:12px;padding:16px">
+      <div class="rowf" style="justify-content:space-between;gap:8px"><span style="font-size:16px;font-weight:600">Веб-программирование</span><span class="badge b-neu">Экзамен</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+        <div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М1</span><b>27</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М2</span><b>25</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Экзамен</span><b style="color:var(--text2)">—</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Итог</span><b style="color:var(--brand)">52</b></div>
+      </div>
+    </div>
+    <div class="card col" style="gap:12px;padding:16px">
+      <div class="rowf" style="justify-content:space-between;gap:8px"><span style="font-size:16px;font-weight:600">Мобильная разработка</span><span class="badge b-neu">Экзамен</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+        <div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М1</span><b>29</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М2</span><b>28</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Экзамен</span><b style="color:var(--text2)">—</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Итог</span><b style="color:var(--brand)">57</b></div>
+      </div>
+    </div>
+    <div class="card col" style="gap:12px;padding:16px">
+      <div class="rowf" style="justify-content:space-between;gap:8px"><span style="font-size:16px;font-weight:600">Машинное обучение</span><span class="badge b-neu">Экзамен</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+        <div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М1</span><b>18</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М2</span><b style="color:var(--text2)">—</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Экзамен</span><b style="color:var(--text2)">—</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Итог</span><b style="color:var(--text2)">—</b></div>
+      </div>
+    </div>
+    <div class="card col" style="gap:12px;padding:16px;border-color:#F3C9CE">
+      <div class="rowf" style="justify-content:space-between;gap:8px"><span style="font-size:16px;font-weight:600">Философия</span><span class="badge b-err"><svg class="i" style="width:14px;height:14px"><use href="#alert"/></svg>Нет допуска · НБ</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+        <div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М1</span><b>14</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">М2</span><b style="color:var(--text2)">—</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Зачёт</span><b style="color:var(--text2)">—</b></div><div class="col" style="gap:2px"><span class="sub" style="font-size:12px">Итог</span><b style="color:var(--text2)">—</b></div>
+      </div>
+      <span style="font-size:13px;color:var(--err)">Отработайте пропуски, чтобы получить допуск</span>
+    </div>
+  </div>
+  <nav class="nav"><a href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a class="on" href="#"><svg class="i"><use href="#cap"/></svg>Оценки</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+<!-- КОНТРАКТ -->
+<div class="frame"><span class="cap">Контракт</span>
+<div class="phone">
+  <div class="scr" style="gap:20px">
+    <div class="top"><button class="iconbtn" aria-label="Назад" style="border:0;background:transparent;margin-left:-10px"><svg class="i"><use href="#left"/></svg></button><h1 class="title" style="font-size:22px">Контракт</h1></div>
+    <div class="card col" style="gap:16px;padding:22px">
+      <div class="rowf" style="justify-content:space-between"><span class="sub" style="font-size:14px">2026–2027 учебный год</span><span class="badge b-ok">Допущен</span></div>
+      <div class="col" style="gap:4px"><span class="sub" style="font-size:14px">Оплачено</span><span style="font-size:34px;font-weight:700">45 000 <span style="font-size:18px;font-weight:500;color:var(--text2)">сом</span></span></div>
+      <div class="bar" style="height:10px"><div style="width:66%;height:10px"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <div class="col" style="gap:2px;background:var(--bg);border-radius:12px;padding:12px"><span class="sub">Сумма контракта</span><b style="font-size:17px">68 000 сом</b></div>
+        <div class="col" style="gap:2px;background:var(--warn-soft);border-radius:12px;padding:12px"><span style="font-size:13px;color:var(--warn)">Остаток</span><b style="font-size:17px;color:var(--warn)">23 000 сом</b></div>
+      </div>
+      <span class="sub">Договор № [номер договора]</span>
+    </div>
+    <div class="sec"><h2>История платежей</h2>
+      <div class="card" style="padding:4px 18px">
+        <div class="menu"><span class="ico" style="background:var(--ok-soft);color:var(--ok)"><svg class="i"><use href="#check"/></svg></span><div class="col" style="gap:2px"><b style="font-weight:600">25 000 сом</b><span class="sub">[дата] · Оплата за обучение</span></div></div>
+        <div class="menu"><span class="ico" style="background:var(--ok-soft);color:var(--ok)"><svg class="i"><use href="#check"/></svg></span><div class="col" style="gap:2px"><b style="font-weight:600">20 000 сом</b><span class="sub">[дата] · Оплата за обучение</span></div></div>
+      </div>
+    </div>
+  </div>
+  <nav class="nav"><a class="on" href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a href="#"><svg class="i"><use href="#cap"/></svg>Оценки</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+</div>
+
+<h1 class="row">Преподаватель</h1>
+<div class="row-wrap">
+
+<!-- ГЛАВНАЯ ППС -->
+<div class="frame"><span class="cap">Главная преподавателя</span>
+<div class="phone">
+  <div class="scr">
+    <div class="rowf" style="gap:12px">
+      <div class="avatar">МГ</div>
+      <div class="col" style="flex:1;gap:2px"><span class="sub" style="font-size:14px">Добрый день,</span><span style="font-size:20px;font-weight:700">Гулзат Асановна</span></div>
+      <button class="iconbtn" aria-label="Сообщения"><svg class="i"><use href="#bell"/></svg></button>
+    </div>
+    <div style="background:var(--brand);color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <div class="rowf" style="justify-content:space-between"><span style="font-size:13px;font-weight:600;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px">Следующая · 3 пара</span><span style="font-size:14px;font-weight:600">11:30 – 12:50</span></div>
+      <span style="font-size:21px;font-weight:700">Программная инженерия</span>
+      <span style="font-size:14px;opacity:.88">Практика · ПИ-1-23, 1 подгруппа · ауд. 210</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <div class="card col" style="gap:4px"><span class="sub">Пар сегодня</span><b style="font-size:24px">3</b></div>
+      <div class="card col" style="gap:4px"><span class="sub">Отработки НБ</span><b style="font-size:24px;color:var(--warn)">3 ждут</b></div>
+    </div>
+    <div class="sec"><h2>Работа</h2>
+      <div class="grid3">
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#nb"/></svg></span>Эл. журнал</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#file"/></svg></span>Ведомость</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#undo"/></svg></span>Отработки</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#folder"/></svg></span>Ресурсы</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#award"/></svg></span>Аттестация</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#flask"/></svg></span>Наука</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#clip"/></svg></span>Мои тесты</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#news"/></svg></span>Отчёты</a>
+        <a class="tile" href="#"><span class="ico"><svg class="i"><use href="#msg"/></svg></span>Сообщения</a>
+      </div>
+    </div>
+    <div class="sec"><div class="sec-h"><h2>Объявления</h2><a class="link" href="#">Все</a></div>
+      <div class="card col" style="gap:8px;padding:16px"><span class="sub" style="font-size:12px">Сегодня, 10:00 · Учебный отдел</span><p style="margin:0;font-size:14px;line-height:1.45">[Текст объявления из ленты портала]</p></div>
+    </div>
+  </div>
+  <nav class="nav"><a class="on" href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a href="#"><svg class="i"><use href="#nb"/></svg>Журнал</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+<!-- ЖУРНАЛ -->
+<div class="frame"><span class="cap">Электронный журнал</span>
+<div class="phone">
+  <div class="scr" style="gap:16px">
+    <div class="top"><button class="iconbtn" aria-label="Назад" style="border:0;background:transparent;margin-left:-10px"><svg class="i"><use href="#left"/></svg></button><div class="col"><span style="font-size:18px;font-weight:700">Программная инженерия</span><span class="sub">Журнал · просмотр</span></div></div>
+    <div class="chips"><span class="chip on">ПИ-1-23 · 12</span><span class="chip">ПИ-2-23 · 10</span></div>
+    <div class="rowf" style="gap:8px;flex-wrap:wrap"><span class="badge b-acc">5 — оценка</span><span class="badge b-err">нб — пропуск</span><span class="badge b-warn">о — отработано</span></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="overflow:hidden">
+      <table style="width:100%">
+        <thead><tr><th class="n">Студент</th><th>02.11</th><th>09.11</th><th>16.11</th><th>23.11</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Абдыкадыров Н.</td><td>5</td><td style="color:var(--err);font-weight:600">нб</td><td>4</td><td>5</td></tr>
+          <tr><td class="n">[Студент 2]</td><td>4</td><td>4</td><td>5</td><td>4</td></tr>
+          <tr><td class="n">[Студент 3]</td><td style="color:var(--warn);font-weight:600">о</td><td>3</td><td>4</td><td style="color:var(--err);font-weight:600">нб</td></tr>
+          <tr><td class="n">[Студент 4]</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+          <tr><td class="n">[Студент 5]</td><td>4</td><td style="color:var(--err);font-weight:600">нб</td><td style="color:var(--err);font-weight:600">нб</td><td>3</td></tr>
+          <tr><td class="n">[Студент 6]</td><td>5</td><td>4</td><td>4</td><td>5</td></tr>
+          <tr><td class="n">[Студент 7]</td><td>3</td><td>4</td><td>—</td><td>4</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <span class="sub" style="text-align:center">Таблица листается вбок · имя закреплено слева</span>
+    <button class="btn2">Открыть ведомость</button>
+  </div>
+  <nav class="nav"><a href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a class="on" href="#"><svg class="i"><use href="#nb"/></svg>Журнал</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+<!-- ПРОФИЛЬ -->
+<div class="frame"><span class="cap">Профиль (общий)</span>
+<div class="phone">
+  <div class="scr" style="gap:20px">
+    <div class="col" style="align-items:center;gap:10px;padding-top:8px">
+      <div class="avatar" style="width:84px;height:84px;border-radius:42px;font-size:28px">НА</div>
+      <span style="font-size:20px;font-weight:700;text-align:center">Абдыкадыров Нурбек Талантович</span>
+      <span class="badge b-acc">Студент · ПИ-1-23</span>
+    </div>
+    <div class="card" style="padding:4px 18px">
+      <div class="kv"><span class="sub" style="font-size:14px">Зачётная книжка</span><span>[номер]</span></div>
+      <div class="kv"><span class="sub" style="font-size:14px">Факультет</span><span>[факультет]</span></div>
+      <div class="kv"><span class="sub" style="font-size:14px">Учебный год</span><span>2026–2027</span></div>
+    </div>
+    <div class="card" style="padding:2px 18px">
+      <div class="menu"><svg class="i"><use href="#globe"/></svg>Язык<span class="end">Русский<svg class="i" style="width:16px;height:16px"><use href="#right"/></svg></span></div>
+      <div class="menu"><svg class="i"><use href="#moon"/></svg>Тема<span class="end">Системная<svg class="i" style="width:16px;height:16px"><use href="#right"/></svg></span></div>
+      <div class="menu"><svg class="i"><use href="#lock"/></svg>Сменить пароль<span class="end"><svg class="i" style="width:16px;height:16px"><use href="#right"/></svg></span></div>
+    </div>
+    <div class="card" style="padding:2px 18px"><div class="menu" style="color:var(--err);font-weight:600"><svg class="i"><use href="#out"/></svg>Выйти</div></div>
+  </div>
+  <nav class="nav"><a href="#"><svg class="i"><use href="#home"/></svg>Главная</a><a href="#"><svg class="i"><use href="#cal"/></svg>Расписание</a><a href="#"><svg class="i"><use href="#cap"/></svg>Оценки</a><a href="#"><svg class="i"><use href="#news"/></svg>Новости</a><a class="on" href="#"><svg class="i"><use href="#user"/></svg>Профиль</a></nav>
+</div></div>
+
+</div>
+</body>
+</html>

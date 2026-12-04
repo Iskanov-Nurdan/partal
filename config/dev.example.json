@@ -1,0 +1,6 @@
+{
+  "API_BASE_URL": "https://api.example.kg",
+  "USE_MOCK": true,
+  "HTTP_LOGS": true,
+  "CONNECT_TIMEOUT_MS": 15000
+}
