@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
@@ -16,7 +17,7 @@ import '../../messages/data/messages_data.dart';
 import '../../schedule/data/schedule_data.dart';
 import '../../schedule/presentation/lesson_widgets.dart';
 
-/// Шапка главной: приветствие, имя, уведомления и аватар.
+/// Шапка главной: имя, группа (у преподавателя — должность), уведомления и аватар.
 class HomeHeader extends ConsumerWidget {
   const HomeHeader({super.key});
 
@@ -29,6 +30,15 @@ class HomeHeader extends ConsumerWidget {
     final unread = ref.watch(unreadMessagesProvider);
     final photo = ref.watch(userPhotoProvider).value;
     final teacher = user.isTeacher;
+    final secondary = AppPalette.of(context).textSecondary;
+    // Под именем: у студента — группа и курс, у преподавателя — должность и кафедра
+    final parts = teacher
+        ? [user.position, user.departmentName].nonNulls
+        : [
+            if (user.groupName != null) '${l10n.group} ${user.groupName}',
+            if (user.groupName != null && user.course != null) l10n.courseNumber(user.course!),
+          ];
+    final group = parts.isEmpty ? null : parts.join(' · ');
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.page, 16, AppSpacing.page, 8),
@@ -39,18 +49,20 @@ class HomeHeader extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.welcome,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: AppPalette.of(context).textSecondary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  user.firstName,
+                  teacher ? user.nameWithPatronymic : user.firstName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.headlineLarge,
                 ),
+                if (group != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    group,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge?.copyWith(color: secondary),
+                  ),
+                ],
               ],
             ),
           ),
@@ -124,15 +136,15 @@ class AsyncSection<T> extends StatelessWidget {
   }
 }
 
-/// Блок «Ближайшая пара»: статус (идёт / через N минут / завтра) и карточка.
-class NextLessonSection extends ConsumerStatefulWidget {
-  const NextLessonSection({super.key});
+/// Блок «Сегодня»: все пары на сегодня по порядку, прошедшие — бледнее.
+class TodayLessonsSection extends ConsumerStatefulWidget {
+  const TodayLessonsSection({super.key});
 
   @override
-  ConsumerState<NextLessonSection> createState() => _NextLessonSectionState();
+  ConsumerState<TodayLessonsSection> createState() => _TodayLessonsSectionState();
 }
 
-class _NextLessonSectionState extends ConsumerState<NextLessonSection> {
+class _TodayLessonsSectionState extends ConsumerState<TodayLessonsSection> {
   Timer? _timer;
   DateTime _now = DateTime.now();
 
@@ -155,12 +167,12 @@ class _NextLessonSectionState extends ConsumerState<NextLessonSection> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final teacher = ref.watch(currentUserProvider)?.isTeacher ?? false;
-    final p = AppPalette.of(context);
+    final date = DateFormat.MMMMd(Localizations.localeOf(context).toLanguageTag()).format(_now);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          title: l10n.nextLesson,
+          title: '${l10n.today}, $date',
           action: l10n.navSchedule,
           onAction: () => context.go(teacher ? Routes.teacherSchedule : Routes.studentSchedule),
         ),
@@ -169,157 +181,30 @@ class _NextLessonSectionState extends ConsumerState<NextLessonSection> {
           onRetry: () => ref.invalidate(scheduleProvider),
           skeletonHeight: 150,
           builder: (schedule) {
-            final next = schedule.next(_now);
-            if (next == null) {
+            final blocks = schedule.blocksOn(_now);
+            if (blocks.isEmpty) {
               return AppCard(
                 child: Row(
                   children: [
                     const IconTile(icon: LucideIcons.coffee, tone: StatusTone.neutral),
                     const SizedBox(width: 14),
-                    Expanded(child: Text(l10n.noUpcomingLessons)),
+                    Expanded(child: Text(l10n.noLessons)),
                   ],
                 ),
               );
             }
-            final live = next.isNow(_now);
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      live ? LucideIcons.radio : LucideIcons.clock,
-                      size: 16,
-                      color: live ? p.accent : p.textSecondary,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      nextLessonStatus(context, next, _now),
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: live ? p.accent : p.text,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                ScheduleCard(block: next, now: _now, showTime: true),
-              ],
+              children: gapped([
+                for (final b in blocks)
+                  Opacity(
+                    opacity: b.end.isBefore(_now) ? 0.55 : 1,
+                    child: ScheduleCard(block: b, now: _now, showTime: true),
+                  ),
+              ]),
             );
           },
         ),
       ],
     );
   }
-}
-
-/// Плитка сервиса в сетке «Сервисы».
-class ServiceTile extends StatelessWidget {
-  const ServiceTile({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.badge = 0,
-    this.external = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final int badge;
-  final bool external;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
-    return AppCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, size: 24, color: p.text),
-              const Spacer(),
-              if (badge > 0) CountBadge(count: badge),
-              if (external) Icon(LucideIcons.externalLink, size: 14, color: p.textSecondary),
-            ],
-          ),
-          const SizedBox(height: 14),
-          _TileLabel(label),
-        ],
-      ),
-    );
-  }
-}
-
-/// Подпись плитки: переносится по словам, но слово не рвётся посередине —
-/// если самое длинное слово не влезает, шрифт чуть уменьшается.
-class _TileLabel extends StatelessWidget {
-  const _TileLabel(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final base = Theme.of(context).textTheme.labelLarge!.copyWith(fontSize: 14);
-    return LayoutBuilder(
-      builder: (context, c) {
-        final scaler = MediaQuery.textScalerOf(context);
-        var widest = 0.0;
-        for (final word in label.split(' ')) {
-          final tp = TextPainter(
-            text: TextSpan(text: word, style: base),
-            textDirection: Directionality.of(context),
-            textScaler: scaler,
-            maxLines: 1,
-          )..layout();
-          if (tp.width > widest) widest = tp.width;
-          tp.dispose();
-        }
-        final scale = widest <= c.maxWidth ? 1.0 : (c.maxWidth / widest).clamp(0.7, 1.0);
-        return Text(
-          label,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: base.copyWith(fontSize: 14 * scale),
-        );
-      },
-    );
-  }
-}
-
-/// Сетка сервисов: 3 колонки (2 — на узких экранах или если задано).
-class ServiceGrid extends StatelessWidget {
-  const ServiceGrid({super.key, required this.children, this.maxColumns = 3});
-
-  final List<Widget> children;
-  final int maxColumns;
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, c) {
-      final columns = (c.maxWidth >= 520 ? 4 : (c.maxWidth >= 300 ? 3 : 2))
-          .clamp(1, maxColumns);
-      const gap = 10.0;
-      final width = (c.maxWidth - gap * (columns - 1)) / columns;
-      return Wrap(
-        spacing: gap,
-        runSpacing: gap,
-        children: [
-          for (final child in children)
-            SizedBox(
-              width: width,
-              // Мин. высота, а не фиксированная: при крупном шрифте плитка растёт
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 104),
-                child: child,
-              ),
-            ),
-        ],
-      );
-    },
-  );
 }

@@ -13,7 +13,7 @@ import '../../../core/widgets/ui.dart';
 import '../../auth/domain/app_user.dart';
 import '../../auth/presentation/providers/auth_controller.dart';
 
-/// Профиль: фото и данные, язык, тема, смена пароля, выход.
+/// Профиль: фото и данные, сервисы, язык, тема, смена пароля, выход.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -66,6 +66,80 @@ class ProfileScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.section),
               SectionHeader(title: l10n.personalData),
               _PersonalData(user: user),
+              if (!user.isTeacher) ...[
+                // Сервисы студента (раньше были на главной)
+                const SizedBox(height: AppSpacing.section),
+                SectionHeader(title: l10n.services),
+                MenuRow(
+                  icon: LucideIcons.wallet,
+                  title: l10n.contractTitle,
+                  onTap: () => context.push(Routes.contract),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.bookOpen,
+                  title: l10n.elearningTitle,
+                  onTap: () => context.push(Routes.elearning),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.clipboardCheck,
+                  title: l10n.testsTitle,
+                  onTap: () => context.push(Routes.tests),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.graduationCap,
+                  title: l10n.teachersTitle,
+                  onTap: () => context.push(Routes.teachers),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.usersRound,
+                  title: l10n.groupTitle,
+                  onTap: () => context.push(Routes.group),
+                ),
+              ] else ...[
+                // Сервисы преподавателя (раньше были на главной)
+                const SizedBox(height: AppSpacing.section),
+                SectionHeader(title: l10n.services),
+                MenuRow(
+                  icon: LucideIcons.userCheck,
+                  title: l10n.otrabotkiTitle,
+                  onTap: () => context.push(Routes.otrabotki),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.folderOpen,
+                  title: l10n.resourcesTitle,
+                  onTap: () => context.push(Routes.resources),
+                ),
+                const SizedBox(height: AppSpacing.section),
+                SectionHeader(title: l10n.onPortal),
+                MenuRow(
+                  icon: LucideIcons.badgeCheck,
+                  title: l10n.portalAttestation,
+                  onTap: () => context.push(Routes.attestation),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.flaskConical,
+                  title: l10n.portalScience,
+                  onTap: () => context.push(Routes.science),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.clipboardList,
+                  title: l10n.portalTests,
+                  onTap: () => context.push(Routes.myTests),
+                ),
+                const AppDivider(indent: 38),
+                MenuRow(
+                  icon: LucideIcons.chartColumn,
+                  title: l10n.portalReports,
+                  onTap: () => context.push(Routes.reports),
+                ),
+              ],
               const SizedBox(height: AppSpacing.section),
               SectionHeader(title: l10n.settings),
               MenuRow(

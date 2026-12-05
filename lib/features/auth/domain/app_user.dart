@@ -67,6 +67,13 @@ class AppUser {
     final parts = fullName.split(RegExp(r'\s+'));
     return parts.length > 1 ? parts[1] : fullName;
   }
+
+  /// Имя с отчеством: «Абдыкадыров Нурбек Талантович» → «Нурбек Талантович».
+  /// Для обращения к преподавателю.
+  String get nameWithPatronymic {
+    final parts = fullName.trim().split(RegExp(r'\s+'));
+    return parts.length > 1 ? parts.skip(1).join(' ') : fullName;
+  }
 }
 
 /// Капча портала: идентификатор и картинка (PNG).
