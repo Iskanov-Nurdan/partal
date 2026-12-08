@@ -90,7 +90,7 @@ class _AppPageState extends State<AppPage> {
               : null,
           title: AnimatedOpacity(
             opacity: _collapsed ? 1 : 0,
-            duration: const Duration(milliseconds: 160),
+            duration: AppMotion.fast,
             child: Text(
               widget.title,
               maxLines: 1,
@@ -164,7 +164,7 @@ class _PinnedDelegate extends SliverPersistentHeaderDelegate {
   Widget build(BuildContext context, double shrinkOffset, bool overlaps) {
     final p = AppPalette.of(context);
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
+      duration: AppMotion.fast,
       decoration: BoxDecoration(
         color: p.background,
         border: Border(
@@ -261,7 +261,6 @@ class ChoiceStrip<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
     return ListView.separated(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(
@@ -277,12 +276,6 @@ class ChoiceStrip<T> extends StatelessWidget {
           label: Text(label(item)),
           selected: active,
           onSelected: (_) => onSelected(item),
-          labelStyle: TextStyle(
-            color: active ? p.background : p.text,
-            fontWeight: FontWeight.w600,
-            fontSize: 14,
-          ),
-          side: BorderSide(color: active ? p.text : p.border),
         );
       },
     );

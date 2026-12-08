@@ -224,6 +224,15 @@ class AppLocalizationsKy extends AppLocalizations {
   String get yesterday => 'Кечээ';
 
   @override
+  String get tomorrow => 'Эртең';
+
+  @override
+  String get lessonsDoneToday => 'Бүгүнкү сабактар бүттү';
+
+  @override
+  String get noLessonsWeek => 'Жакынкы жумада сабак жок';
+
+  @override
   String get prevWeek => 'Мурунку жума';
 
   @override
@@ -515,6 +524,22 @@ class AppLocalizationsKy extends AppLocalizations {
 
   @override
   String get noStudents => 'Тайпада студент жок';
+
+  @override
+  String journalWorkedOff(int count) {
+    return 'анын ичинде иштелген НБ: $count';
+  }
+
+  @override
+  String get markWorkedOff => 'НБ иштелди';
+
+  @override
+  String markWorkedOffWith(String mark) {
+    return 'НБ иштелди, баа $mark';
+  }
+
+  @override
+  String get markAbsent => 'НБ, иштеле элек';
 
   @override
   String journalAttendance(int present, int total) {
@@ -842,5 +867,49 @@ class AppLocalizationsKy extends AppLocalizations {
   @override
   String answerN(int n) {
     return '$n-жооп';
+  }
+
+  @override
+  String get lessonTitle => 'Сабак';
+
+  @override
+  String get lessonEnded => 'Сабак бүттү';
+
+  @override
+  String get lessonDate => 'Күнү';
+
+  @override
+  String get lessonTime => 'Убактысы';
+
+  @override
+  String get lessonRoom => 'Аудитория';
+
+  @override
+  String get lessonTeacher => 'Окутуучу';
+
+  @override
+  String get lessonGroup => 'Топ';
+
+  @override
+  String get lessonWeek => 'Жума';
+
+  @override
+  String get everyWeek => 'Ар жума сайын';
+
+  @override
+  String get lessonAllOfSubject => 'Предмет боюнча бардык сабактар';
+
+  @override
+  String get lessonThis => 'Ушул сабак';
+
+  @override
+  String get lessonMaterials => 'Курстун материалдары';
+
+  @override
+  String get lessonNotFound => 'Сабак расписаниеден табылган жок';
+
+  @override
+  String lessonOpenJournal(String group) {
+    return '$group тобунун журналы';
   }
 }

@@ -172,6 +172,22 @@ class Schedule {
       });
   }
 
+  /// День для блока пар на главной: сегодня, если ещё не все пары прошли,
+  /// иначе ближайший учебный день (в пределах недели). [blocks] пуст —
+  /// пар на неделю вперёд нет. [doneToday] — сегодня пары были и закончились.
+  ({DateTime day, List<LessonBlock> blocks, bool doneToday}) upcoming(DateTime now) {
+    final today = blocksOn(now);
+    final todayDate = dateOnly(now);
+    if (today.any((b) => b.end.isAfter(now))) {
+      return (day: todayDate, blocks: today, doneToday: false);
+    }
+    final doneToday = today.isNotEmpty;
+    final nextBlock = next(now);
+    if (nextBlock == null) return (day: todayDate, blocks: const [], doneToday: doneToday);
+    final day = dateOnly(nextBlock.start);
+    return (day: day, blocks: blocksOn(day), doneToday: doneToday);
+  }
+
   /// Ближайшее занятие: идущее сейчас или следующее (в пределах недели).
   LessonBlock? next(DateTime now) {
     for (var i = 0; i < 8; i++) {

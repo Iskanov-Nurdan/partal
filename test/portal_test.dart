@@ -11,6 +11,7 @@ import 'package:oshtu_portal/features/contract/data/contract_data.dart';
 import 'package:oshtu_portal/features/directory/data/directory_data.dart';
 import 'package:oshtu_portal/features/grades/data/grades_data.dart';
 import 'package:oshtu_portal/features/grades/domain/grades.dart';
+import 'package:oshtu_portal/features/journal/data/journal_data.dart';
 import 'package:oshtu_portal/features/schedule/data/schedule_data.dart';
 import 'package:oshtu_portal/features/schedule/data/schedule_dto.dart';
 import 'package:oshtu_portal/features/schedule/domain/schedule.dart';
@@ -52,6 +53,26 @@ void main() {
       expect((mob.firstPair, mob.lastPair), (2, 3));
       expect(mob.end.hour, 12);
       expect(blocks.where((b) => b.first.subgroup == 2).single.isDouble, isFalse);
+    });
+
+    test('главная: сегодня, пока пары не закончились', () {
+      final plan = schedule.upcoming(DateTime(2026, 11, 30, 9));
+      expect(plan.day, DateTime(2026, 11, 30));
+      expect(plan.blocks.length, 2);
+      expect(plan.doneToday, isFalse);
+    });
+
+    test('главная: после пар — ближайший учебный день', () {
+      final plan = schedule.upcoming(DateTime(2026, 11, 30, 13));
+      expect(plan.day, DateTime(2026, 12, 7), reason: 'следующий понедельник');
+      expect(plan.blocks.length, 3, reason: 'числитель — с философией');
+      expect(plan.doneToday, isTrue);
+    });
+
+    test('главная: в день без пар — ближайший учебный день', () {
+      final plan = schedule.upcoming(DateTime(2026, 12, 2, 10));
+      expect(plan.day, DateTime(2026, 12, 7));
+      expect(plan.doneToday, isFalse);
     });
 
     test('числитель и знаменатель считаются от начала семестра', () {
@@ -174,5 +195,47 @@ void main() {
       final c2 = await api.captcha();
       expect(await attempt(c2.captchaId, MockAuthApi.lastCode!), isNull);
     });
+  });
+
+  group('Журнал', () {
+    const student = JournalStudentDto(
+      id: 's1',
+      fio: 'Асанова Айпери',
+      marks: {'l1': '5', 'l2': 'нб', 'l3': 'НБ ', 'l4': 'нб'},
+      workedOff: {'l3': '4', 'l4': ''},
+    );
+
+    test('оценка, пропуск и отметки нет', () {
+      expect(student.markOn('l1').kind, JournalMarkKind.grade);
+      expect(student.markOn('l1').value, '5');
+      expect(student.markOn('l2').isAbsent, isTrue);
+      expect(student.markOn('l9').kind, JournalMarkKind.none);
+    });
+
+    test('отработанная НБ — с оценкой и без, регистр не важен', () {
+      final withMark = student.markOn('l3');
+      expect(withMark.isWorkedOff, isTrue);
+      expect(withMark.isAbsent, isFalse, reason: 'отработанная НБ не пропуск');
+      expect(withMark.value, '4');
+      final noMark = student.markOn('l4');
+      expect(noMark.isWorkedOff, isTrue);
+      expect(noMark.value, isNull);
+    });
+
+    test('поле workedOff необязательно — старый ответ прокси читается', () {
+      final dto = JournalStudentDto.fromJson({
+        'id': 's1',
+        'fio': 'Асанова Айпери',
+        'marks': {'l1': 'нб'},
+      });
+      expect(dto.markOn('l1').isAbsent, isTrue);
+    });
+  });
+
+  test('sameFio: полное ФИО совпадает с сокращённым из расписания', () {
+    expect(sameFio('Кадырова Назира Сагынбековна', 'Кадырова Н. С.'), isTrue);
+    expect(sameFio('Кадырова Назира Сагынбековна', 'Кадырова Н.С.'), isTrue);
+    expect(sameFio('Кадырова Назира Сагынбековна', 'Кадырова А. С.'), isFalse);
+    expect(sameFio('Асанов Бакыт', 'Асанова Б. К.'), isFalse);
   });
 }

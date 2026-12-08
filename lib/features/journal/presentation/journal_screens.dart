@@ -6,10 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../grades/domain/grades.dart';
 import '../../grades/presentation/grade_widgets.dart';
 import '../../schedule/domain/schedule.dart';
@@ -233,8 +230,10 @@ class _JournalGroupScreenState extends ConsumerState<JournalGroupScreen> {
             j.lessons.where((l) => l.id == _lessonId).firstOrNull ??
             (past.isNotEmpty ? past.last : j.lessons.first);
         final locale = Localizations.localeOf(context).toLanguageTag();
-        final marks = [for (final s in j.students) s.marks[lesson.id]];
-        final absent = marks.where((m) => m == 'нб').length;
+        final marks = [for (final s in j.students) s.markOn(lesson.id)];
+        // Отработанная НБ пропуском не считается, но показывается отдельно
+        final absent = marks.where((m) => m.isAbsent).length;
+        final workedOff = marks.where((m) => m.isWorkedOff).length;
 
         return [
           _ViewOnlyNote(text: l10n.journalViewOnly),
@@ -249,15 +248,9 @@ class _JournalGroupScreenState extends ConsumerState<JournalGroupScreen> {
                 // Свежие занятия — первыми
                 final l = j.lessons[j.lessons.length - 1 - i];
                 final active = l.id == lesson.id;
-                final p = AppPalette.of(context);
                 return ChoiceChip(
                   selected: active,
                   onSelected: (_) => setState(() => _lessonId = l.id),
-                  labelStyle: TextStyle(
-                    color: active ? p.background : p.text,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  side: BorderSide(color: active ? p.text : p.border),
                   label: Text(DateFormat.MMMd(locale).format(l.date)),
                 );
               },
@@ -292,7 +285,10 @@ class _JournalGroupScreenState extends ConsumerState<JournalGroupScreen> {
                 ],
                 const SizedBox(height: 10),
                 Text(
-                  l10n.journalAttendance(j.students.length - absent, j.students.length),
+                  [
+                    l10n.journalAttendance(j.students.length - absent, j.students.length),
+                    if (workedOff > 0) l10n.journalWorkedOff(workedOff),
+                  ].join(', '),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -301,7 +297,7 @@ class _JournalGroupScreenState extends ConsumerState<JournalGroupScreen> {
           const SizedBox(height: 8),
           for (final (i, s) in j.students.indexed) ...[
             if (i > 0) const AppDivider(indent: 36),
-            _StudentMarkRow(index: i + 1, fio: s.fio, mark: s.marks[lesson.id]),
+            _StudentMarkRow(index: i + 1, fio: s.fio, mark: marks[i]),
           ],
         ];
       },
@@ -309,26 +305,17 @@ class _JournalGroupScreenState extends ConsumerState<JournalGroupScreen> {
   }
 }
 
+/// Строка студента: номер, ФИО и отметка только для просмотра.
 class _StudentMarkRow extends StatelessWidget {
-  const _StudentMarkRow({required this.index, required this.fio, this.mark});
+  const _StudentMarkRow({required this.index, required this.fio, required this.mark});
 
   final int index;
   final String fio;
-  final String? mark;
+  final JournalMark mark;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final p = AppPalette.of(context);
-    final m = mark;
-    final tone = switch (m) {
-      null => StatusTone.neutral,
-      'нб' => StatusTone.error,
-      '5' || '4' || '+' => StatusTone.success,
-      '3' => StatusTone.warning,
-      '2' => StatusTone.error,
-      _ => StatusTone.neutral,
-    };
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
@@ -339,21 +326,83 @@ class _StudentMarkRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Expanded(child: Text(fio, style: theme.textTheme.bodyLarge)),
-          Container(
-            constraints: const BoxConstraints(minWidth: 40),
-            height: 32,
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              color: tone.background(p),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              m ?? '—',
-              style: theme.textTheme.titleSmall?.copyWith(color: tone.foreground(p)),
+          _MarkChip(mark: mark),
+        ],
+      ),
+    );
+  }
+}
+
+/// Отметка: оценка, красная «нб» или зелёная отработанная «нб → 4».
+class _MarkChip extends StatelessWidget {
+  const _MarkChip({required this.mark});
+
+  final JournalMark mark;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final p = AppPalette.of(context);
+    final tone = switch (mark.kind) {
+      JournalMarkKind.none => StatusTone.neutral,
+      JournalMarkKind.absent => StatusTone.alert,
+      JournalMarkKind.workedOff => StatusTone.accent,
+      JournalMarkKind.grade => switch (mark.value) {
+        '5' || '4' || '+' => StatusTone.accent,
+        '3' => StatusTone.neutral,
+        '2' => StatusTone.alert,
+        _ => StatusTone.neutral,
+      },
+    };
+    final fg = tone.foreground(p);
+    final style = theme.textTheme.titleSmall?.copyWith(color: fg);
+
+    final Widget content;
+    final String? semantics;
+    if (mark.isWorkedOff) {
+      semantics = mark.value == null ? l10n.markWorkedOff : l10n.markWorkedOffWith(mark.value!);
+      content = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'нб',
+            style: style?.copyWith(
+              fontWeight: FontWeight.w500,
+              decoration: TextDecoration.lineThrough,
+              decorationColor: fg,
             ),
           ),
+          const SizedBox(width: 4),
+          Icon(
+            mark.value == null ? LucideIcons.check : LucideIcons.arrowRight,
+            size: 14,
+            color: fg,
+          ),
+          if (mark.value != null) ...[
+            const SizedBox(width: 4),
+            Text(mark.value!, style: style),
+          ],
         ],
+      );
+    } else {
+      semantics = mark.isAbsent ? l10n.markAbsent : null;
+      content = Text(mark.value ?? (mark.isAbsent ? 'нб' : '—'), style: style);
+    }
+
+    return Semantics(
+      label: semantics,
+      excludeSemantics: semantics != null,
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 40),
+        height: 32,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          color: tone.background(p),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+        ),
+        child: content,
       ),
     );
   }
@@ -407,7 +456,7 @@ class OtrabotkiScreen extends ConsumerWidget {
                     children: [
                       StatusBadge(
                         label: o.status == 'done' ? l10n.otrabotkaDone : l10n.otrabotkaPending,
-                        tone: o.status == 'done' ? StatusTone.success : StatusTone.warning,
+                        tone: o.status == 'done' ? StatusTone.accent : StatusTone.neutral,
                         dense: true,
                       ),
                       const Spacer(),

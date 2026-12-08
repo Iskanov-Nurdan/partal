@@ -8,10 +8,7 @@ import '../../../core/i18n/l10n.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/utils/launch.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/elearning_data.dart';
 
 /// Эл. обучение: предметы текущего семестра.
@@ -158,9 +155,7 @@ class MaterialTile extends StatelessWidget {
     void open() {
       final url = m.url;
       if (url == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.fileUnavailable)),
-        );
+        showAppSnackBar(context, l10n.fileUnavailable);
         return;
       }
       openExternal(context, Uri.parse(url));
@@ -246,8 +241,8 @@ class _TestCard extends StatelessWidget {
     }
 
     final (label, tone) = switch (status) {
-      TestStatus.available => (l10n.testAvailable, StatusTone.success),
-      TestStatus.upcoming => (l10n.testUpcoming, StatusTone.warning),
+      TestStatus.available => (l10n.testAvailable, StatusTone.accent),
+      TestStatus.upcoming => (l10n.testUpcoming, StatusTone.neutral),
       TestStatus.finished => (l10n.testFinished, StatusTone.neutral),
     };
 
@@ -262,7 +257,7 @@ class _TestCard extends StatelessWidget {
               if (t.score != null && t.maxScore != null)
                 Text(
                   '${t.score!.round()} / ${t.maxScore!.round()}',
-                  style: numberStyle(context, size: 18, color: p.success),
+                  style: numberStyle(context, size: 18, color: p.accent),
                 ),
             ],
           ),

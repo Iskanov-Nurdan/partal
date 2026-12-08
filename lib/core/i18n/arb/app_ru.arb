@@ -106,6 +106,9 @@
   "thisWeek": "Эта неделя",
   "today": "Сегодня",
   "yesterday": "Вчера",
+  "tomorrow": "Завтра",
+  "lessonsDoneToday": "На сегодня пары закончились",
+  "noLessonsWeek": "На ближайшую неделю пар нет",
   "prevWeek": "Предыдущая неделя",
   "nextWeek": "Следующая неделя",
   "noLessons": "Пар нет",
@@ -299,6 +302,24 @@
   "vedomostViewOnly": "Только просмотр. Ведомость заполняется на портале.",
   "noJournalLessons": "Занятий в журнале пока нет",
   "noStudents": "В группе нет студентов",
+  "journalWorkedOff": "из них отработанных НБ: {count}",
+  "@journalWorkedOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markWorkedOff": "НБ отработана",
+  "markWorkedOffWith": "НБ отработана, оценка {mark}",
+  "@markWorkedOffWith": {
+    "placeholders": {
+      "mark": {
+        "type": "String"
+      }
+    }
+  },
+  "markAbsent": "НБ, не отработана",
   "journalAttendance": "Присутствовали {present} из {total}",
   "@journalAttendance": {
     "placeholders": {
@@ -477,6 +498,27 @@
     "placeholders": {
       "n": {
         "type": "int"
+      }
+    }
+  },
+  "lessonTitle": "Занятие",
+  "lessonEnded": "Занятие закончилось",
+  "lessonDate": "Дата",
+  "lessonTime": "Время",
+  "lessonRoom": "Аудитория",
+  "lessonTeacher": "Преподаватель",
+  "lessonGroup": "Группа",
+  "lessonWeek": "Неделя",
+  "everyWeek": "Каждую неделю",
+  "lessonAllOfSubject": "Все занятия по предмету",
+  "lessonThis": "Это занятие",
+  "lessonMaterials": "Материалы курса",
+  "lessonNotFound": "Занятие не найдено в расписании",
+  "lessonOpenJournal": "Журнал группы {group}",
+  "@lessonOpenJournal": {
+    "placeholders": {
+      "group": {
+        "type": "String"
       }
     }
   }

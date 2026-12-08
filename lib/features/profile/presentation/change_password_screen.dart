@@ -4,8 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
 import '../../../core/widgets/failure_text.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../auth/data/repository/auth_repository_impl.dart';
 
 /// Смена пароля портала (update-student-password).
@@ -123,20 +122,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: p.errorSoft,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(LucideIcons.circleAlert, size: 20, color: p.error),
-                          const SizedBox(width: 12),
-                          Expanded(child: Text(failureText(context, _error!))),
-                        ],
-                      ),
-                    ),
+                    AppNotice(text: failureText(context, _error!)),
                   ],
                   const SizedBox(height: 24),
                   AppButton(label: l10n.save, loading: _loading, onPressed: _submit),

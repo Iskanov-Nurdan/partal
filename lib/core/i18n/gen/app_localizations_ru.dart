@@ -231,6 +231,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get yesterday => 'Вчера';
 
   @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get lessonsDoneToday => 'На сегодня пары закончились';
+
+  @override
+  String get noLessonsWeek => 'На ближайшую неделю пар нет';
+
+  @override
   String get prevWeek => 'Предыдущая неделя';
 
   @override
@@ -552,6 +561,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noStudents => 'В группе нет студентов';
+
+  @override
+  String journalWorkedOff(int count) {
+    return 'из них отработанных НБ: $count';
+  }
+
+  @override
+  String get markWorkedOff => 'НБ отработана';
+
+  @override
+  String markWorkedOffWith(String mark) {
+    return 'НБ отработана, оценка $mark';
+  }
+
+  @override
+  String get markAbsent => 'НБ, не отработана';
 
   @override
   String journalAttendance(int present, int total) {
@@ -879,5 +904,49 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String answerN(int n) {
     return 'Ответ $n';
+  }
+
+  @override
+  String get lessonTitle => 'Занятие';
+
+  @override
+  String get lessonEnded => 'Занятие закончилось';
+
+  @override
+  String get lessonDate => 'Дата';
+
+  @override
+  String get lessonTime => 'Время';
+
+  @override
+  String get lessonRoom => 'Аудитория';
+
+  @override
+  String get lessonTeacher => 'Преподаватель';
+
+  @override
+  String get lessonGroup => 'Группа';
+
+  @override
+  String get lessonWeek => 'Неделя';
+
+  @override
+  String get everyWeek => 'Каждую неделю';
+
+  @override
+  String get lessonAllOfSubject => 'Все занятия по предмету';
+
+  @override
+  String get lessonThis => 'Это занятие';
+
+  @override
+  String get lessonMaterials => 'Материалы курса';
+
+  @override
+  String get lessonNotFound => 'Занятие не найдено в расписании';
+
+  @override
+  String lessonOpenJournal(String group) {
+    return 'Журнал группы $group';
   }
 }

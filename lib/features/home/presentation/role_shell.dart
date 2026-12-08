@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 
-const _kSwitchDuration = Duration(milliseconds: 220);
+const _kSwitchDuration = AppMotion.slow;
 
 /// Вкладка нижней навигации.
 class ShellTab {
@@ -46,6 +46,9 @@ class RoleShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    // Контент прокручивается под плавающей навигацией; нижний отступ
+    // (высота панели) Scaffold передаёт экранам через MediaQuery.padding.
+    extendBody: true,
     body: navigationShell,
     bottomNavigationBar: AppBottomNavigation(
       tabs: tabs(context.l10n),
@@ -59,9 +62,10 @@ class RoleShell extends StatelessWidget {
   );
 }
 
-/// Нижняя навигация (BottomNavigation дизайн-системы): фон экрана, тонкая
-/// линия сверху, контурные иконки, активная — в фирменном цвете.
-/// Отступ безопасной зоны снизу (жесты Android, home indicator iPhone) учтён.
+/// Нижняя навигация дизайн-системы: плавающая «пилюля» над контентом
+/// (полное скругление, тонкая рамка, мягкая тень), только иконки.
+/// Выбранную вкладку выделяет заливка фирменным цветом, которая плавно
+/// переезжает между пунктами. Подписи вкладок — в семантике и подсказках.
 class AppBottomNavigation extends StatelessWidget {
   const AppBottomNavigation({
     super.key,
@@ -74,29 +78,70 @@ class AppBottomNavigation extends StatelessWidget {
   final int current;
   final ValueChanged<int> onSelect;
 
+  static const _height = 64.0;
+  static const _inset = 8.0;
+  static const _indicatorWidth = 56.0;
+
   @override
   Widget build(BuildContext context) {
     final p = AppPalette.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: p.background,
-        border: Border(top: BorderSide(color: p.border)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 62,
-          child: Row(
-            children: [
-              for (var i = 0; i < tabs.length; i++)
-                Expanded(
-                  child: _NavItem(
-                    tab: tabs[i],
-                    selected: i == current,
-                    onTap: () => onSelect(i),
-                  ),
-                ),
-            ],
+    final duration = MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.slow;
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(AppSpacing.page, 0, AppSpacing.page, 12),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        heightFactor: 1,
+        child: ConstrainedBox(
+          // На планшетах панель не растягивается на всю ширину
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Container(
+            height: _height,
+            decoration: BoxDecoration(
+              color: p.card,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: Border.all(color: p.border),
+              boxShadow: [
+                BoxShadow(color: p.shadow, blurRadius: 20, offset: const Offset(0, 4)),
+              ],
+            ),
+            padding: const EdgeInsets.all(_inset),
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final itemWidth = c.maxWidth / tabs.length;
+                final indicatorWidth = itemWidth < _indicatorWidth ? itemWidth : _indicatorWidth;
+                return Stack(
+                  children: [
+                    AnimatedPositioned(
+                      duration: duration,
+                      curve: Curves.easeOutBack,
+                      left: itemWidth * current + (itemWidth - indicatorWidth) / 2,
+                      top: 0,
+                      bottom: 0,
+                      width: indicatorWidth,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: p.accent,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        for (var i = 0; i < tabs.length; i++)
+                          Expanded(
+                            child: _NavItem(
+                              tab: tabs[i],
+                              selected: i == current,
+                              onTap: () => onSelect(i),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -114,53 +159,29 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = AppPalette.of(context);
-    final color = selected ? p.accent : p.textSecondary;
     return Semantics(
       selected: selected,
       button: true,
       label: tab.label,
       excludeSemantics: true,
-      child: InkResponse(
-        onTap: onTap,
-        radius: 36,
-        highlightShape: BoxShape.circle,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedScale(
-              scale: selected ? 1.08 : 1,
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOutBack,
-              child: TweenAnimationBuilder<Color?>(
-                tween: ColorTween(end: color),
-                duration: const Duration(milliseconds: 200),
-                builder: (_, c, _) => Icon(
-                  tab.icon,
-                  size: 23,
-                  color: c,
-                  weight: selected ? 600 : 400,
-                ),
+      child: Tooltip(
+        message: tab.label,
+        child: InkResponse(
+          onTap: onTap,
+          radius: 28,
+          highlightShape: BoxShape.circle,
+          child: Center(
+            child: TweenAnimationBuilder<Color?>(
+              tween: ColorTween(end: selected ? p.onAccent : p.textSecondary),
+              duration: AppMotion.normal,
+              builder: (_, c, _) => Icon(
+                tab.icon,
+                size: 22,
+                color: c,
+                weight: selected ? 600 : 400,
               ),
             ),
-            const SizedBox(height: 4),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: AnimatedDefaultTextStyle(
-                  duration: const Duration(milliseconds: 200),
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 11.5,
-                    height: 1.1,
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                    color: color,
-                  ),
-                  child: Text(tab.label, maxLines: 1),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

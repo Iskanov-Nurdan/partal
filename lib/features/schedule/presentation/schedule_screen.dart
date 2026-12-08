@@ -8,10 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
 import '../../../core/utils/json.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/schedule_data.dart';
 import '../domain/schedule.dart';
 import 'lesson_widgets.dart';
@@ -97,9 +94,9 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         onRefresh: () => ref.refresh(scheduleProvider.future),
         actions: [
           if (_day != _defaultDay())
-            TextButton(
+            AppButton.text(
+              label: l10n.today,
               onPressed: () => _select(_defaultDay()),
-              child: Text(l10n.today),
             ),
           AppIconButton(
             icon: LucideIcons.chevronLeft,
@@ -136,7 +133,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
           ),
           builder: (s) => [
             AnimatedSwitcher(
-              duration: const Duration(milliseconds: 240),
+              duration: AppMotion.slow,
               switchInCurve: Curves.easeOutCubic,
               switchOutCurve: Curves.easeInCubic,
               transitionBuilder: (child, anim) {
@@ -401,9 +398,10 @@ class _DayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette;
+    final theme = Theme.of(context);
     final isSelected = day == selected;
     final isToday = day == today;
-    final fg = isSelected ? p.background : (isToday ? p.accent : p.text);
+    final fg = isSelected ? p.onAccent : (isToday ? p.accent : p.text);
     final weekday = DateFormat.E(locale).format(day);
 
     return Semantics(
@@ -411,21 +409,21 @@ class _DayCell extends StatelessWidget {
       button: true,
       label: DateFormat.MMMMEEEEd(locale).format(day),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
+        duration: AppMotion.normal,
         curve: Curves.easeOut,
         decoration: BoxDecoration(
-          color: isSelected ? p.text : Colors.transparent,
-          borderRadius: BorderRadius.circular(14),
+          color: isSelected ? p.accent : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
             color: isSelected
-                ? p.text
+                ? p.accent
                 : (isToday ? p.accent : p.border),
           ),
         ),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.lg),
             onTap: () => onTap(day),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -434,18 +432,15 @@ class _DayCell extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Text(
                     toBeginningOfSentenceCase(weekday),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: isSelected ? p.background : p.textSecondary,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: isSelected ? p.onAccent : p.textSecondary,
                     ),
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '${day.day}',
-                  style: TextStyle(
-                    fontSize: 17,
+                  style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: fg,
                     height: 1.2,
@@ -458,7 +453,7 @@ class _DayCell extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: hasLessons
-                        ? (isSelected ? p.background : p.textSecondary)
+                        ? (isSelected ? p.onAccent : p.textSecondary)
                         : Colors.transparent,
                   ),
                 ),

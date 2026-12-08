@@ -1,4 +1,5 @@
 import '../../features/staff/data/staff_data.dart' show CriteriaKind;
+import '../utils/json.dart' show apiDate;
 
 /// Пути приложения. Ветки `/student/*` и `/teacher/*` разделены по ролям —
 /// роутер не пустит пользователя в раздел чужой роли.
@@ -39,6 +40,7 @@ abstract final class Routes {
   static const science = '/teacher/science';
   static const myTests = '/teacher/my-tests';
   static const reports = '/teacher/reports';
+  static const journalGroupPage = '/teacher/journal-group';
 
   static String testThemes(String id, String title) =>
       Uri(path: '$myTests/$id', queryParameters: {'title': title}).toString();
@@ -51,14 +53,17 @@ abstract final class Routes {
   static String themeQuestions(String id, String title) =>
       Uri(path: '$myTests/theme/$id', queryParameters: {'title': title}).toString();
 
+  /// Группа в журнале. [overCurrentTab] — открыть поверх текущей вкладки
+  /// (с главной), не переключая нижнюю навигацию на «Журнал».
   static String journalGroup({
     required String semesterId,
     required String subjectId,
     required String groupId,
     required String groupName,
     required String subjectName,
+    bool overCurrentTab = false,
   }) => Uri(
-    path: '$teacherJournal/group',
+    path: overCurrentTab ? journalGroupPage : '$teacherJournal/group',
     queryParameters: {
       'semesterId': semesterId,
       'subjectId': subjectId,
@@ -76,8 +81,18 @@ abstract final class Routes {
   static String message(String id, {required bool teacher}) =>
       '${messages(teacher: teacher)}/$id';
 
-  static String announcement(String id, {required bool teacher}) =>
-      '${teacher ? teacherNews : studentNews}/$id';
+  /// Объявление. [overCurrentTab] — открыть поверх текущей вкладки
+  /// (с главной), не переключая нижнюю навигацию на «Новости».
+  static String announcement(String id, {required bool teacher, bool overCurrentTab = false}) =>
+      overCurrentTab
+          ? '${root(teacher: teacher)}/announcement/$id'
+          : '${teacher ? teacherNews : studentNews}/$id';
+
+  /// Подробно о занятии: пара [lessonId] в день [date] (поверх вкладок).
+  static String lesson(DateTime date, String lessonId, {required bool teacher}) => Uri(
+    path: '${root(teacher: teacher)}/lesson',
+    queryParameters: {'date': apiDate(date), 'id': lessonId},
+  ).toString();
 
   static String changePassword({required bool teacher}) =>
       '${root(teacher: teacher)}/password';

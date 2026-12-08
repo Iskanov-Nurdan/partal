@@ -54,6 +54,20 @@ class TeacherCard {
   final subjects = <({String name, String? examType})>[];
 }
 
+/// Один ли это человек: «Кадырова Назира Сагынбековна» и «Кадырова Н. С.»
+/// (в расписании ФИО сокращено) — по фамилии и инициалам.
+bool sameFio(String a, String b) {
+  List<String> parts(String s) =>
+      s.toLowerCase().split(RegExp(r'[\s.]+')).where((p) => p.isNotEmpty).toList();
+  final x = parts(a), y = parts(b);
+  if (x.isEmpty || y.isEmpty || x.first != y.first) return false;
+  final n = x.length < y.length ? x.length : y.length;
+  for (var i = 1; i < n; i++) {
+    if (x[i][0] != y[i][0]) return false;
+  }
+  return true;
+}
+
 List<TeacherCard> groupTeachers(List<GroupTeacherDto> rows) {
   final byFio = <String, TeacherCard>{};
   for (final r in rows) {

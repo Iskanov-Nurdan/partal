@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'app_palette.dart';
 
-/// Размеры дизайн-системы.
+/// Отступы и размеры дизайн-системы.
 abstract final class AppSpacing {
   /// Горизонтальный отступ экрана.
   static const page = 20.0;
@@ -15,11 +15,58 @@ abstract final class AppSpacing {
   /// Внутренний отступ карточки.
   static const card = 16.0;
 
-  static const radiusCard = 18.0;
-  static const radiusButton = 14.0;
-  static const radiusSmall = 10.0;
+  /// Внутренний отступ плашек-уведомлений ([AppNotice]).
+  static const notice = 14.0;
 
+  /// Высота основной кнопки.
   static const buttonHeight = 52.0;
+
+  /// Высота компактной кнопки (диалоги, панели).
+  static const buttonHeightDense = 44.0;
+
+  /// Минимальная зона нажатия.
+  static const tapTarget = 44.0;
+}
+
+/// Скругления дизайн-системы. Других значений в коде быть не должно.
+abstract final class AppRadius {
+  /// Бейджи статуса.
+  static const xs = 8.0;
+
+  /// Мелкие плашки: оценки, ячейки, текстовые кнопки.
+  static const sm = 10.0;
+
+  /// Изображения, вложенные блоки внутри карточки, пункты списка.
+  static const md = 12.0;
+
+  /// Кнопки, поля ввода, уведомления, дни недели.
+  static const lg = 14.0;
+
+  /// Карточки.
+  static const card = 18.0;
+
+  /// Диалоги.
+  static const dialog = 22.0;
+
+  /// Нижние панели (верхние углы).
+  static const sheet = 24.0;
+
+  /// Пилюли (чипы).
+  static const pill = 999.0;
+}
+
+/// Длительности и кривые анимаций.
+abstract final class AppMotion {
+  /// Нажатие, мелкие смены состояния.
+  static const fast = Duration(milliseconds: 150);
+
+  /// Смена цвета / выделения.
+  static const normal = Duration(milliseconds: 200);
+
+  /// Смена вкладок и крупных блоков.
+  static const slow = Duration(milliseconds: 240);
+
+  static const curve = Curves.easeOutCubic;
 }
 
 /// Тема приложения: светлая и тёмная, шрифт Inter, фирменный цвет ОшТУ.
@@ -50,21 +97,21 @@ abstract final class AppTheme {
     final scheme = ColorScheme(
       brightness: brightness,
       primary: p.accent,
-      onPrimary: dark ? const Color(0xFF001F2B) : Colors.white,
+      onPrimary: p.onAccent,
       primaryContainer: p.accentSoft,
       onPrimaryContainer: p.accent,
       secondary: p.accent,
-      onSecondary: dark ? const Color(0xFF001F2B) : Colors.white,
+      onSecondary: p.onAccent,
       secondaryContainer: p.accentSoft,
       onSecondaryContainer: p.accent,
-      tertiary: p.success,
-      onTertiary: Colors.white,
-      tertiaryContainer: p.successSoft,
-      onTertiaryContainer: p.success,
-      error: p.error,
-      onError: Colors.white,
-      errorContainer: p.errorSoft,
-      onErrorContainer: p.error,
+      tertiary: p.accent,
+      onTertiary: p.onAccent,
+      tertiaryContainer: p.accentSoft,
+      onTertiaryContainer: p.accent,
+      error: p.accent,
+      onError: p.onAccent,
+      errorContainer: p.accentSoft,
+      onErrorContainer: p.accent,
       surface: p.background,
       onSurface: p.text,
       onSurfaceVariant: p.textSecondary,
@@ -74,18 +121,18 @@ abstract final class AppTheme {
       surfaceContainerHigh: p.muted,
       surfaceContainerHighest: p.muted,
       surfaceTint: Colors.transparent,
-      outline: dark ? const Color(0xFF5A5A5C) : const Color(0xFFB0B0B0),
+      outline: p.outline,
       outlineVariant: p.border,
       shadow: Colors.black,
       scrim: Colors.black,
-      inverseSurface: dark ? const Color(0xFFF5F5F5) : const Color(0xFF222222),
-      onInverseSurface: dark ? const Color(0xFF222222) : Colors.white,
-      inversePrimary: dark ? AppPalette.brand : const Color(0xFF4DB3DB),
+      inverseSurface: p.inverse,
+      onInverseSurface: p.onInverse,
+      inversePrimary: dark ? AppPalette.light.accent : AppPalette.dark.accent,
     );
 
     final text = _textTheme(p);
     final buttonShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
     );
     const buttonText = TextStyle(
       fontFamily: fontFamily,
@@ -129,7 +176,7 @@ abstract final class AppTheme {
         color: p.card,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
+          borderRadius: BorderRadius.circular(AppRadius.card),
           side: BorderSide(color: p.border),
         ),
       ),
@@ -146,24 +193,24 @@ abstract final class AppTheme {
         prefixIconColor: p.textSecondary,
         suffixIconColor: p.textSecondary,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           borderSide: BorderSide(color: scheme.outline),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          borderSide: BorderSide(color: dark ? p.border : const Color(0xFFDDDDDD)),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: p.borderStrong),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           borderSide: BorderSide(color: p.text, width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          borderSide: BorderSide(color: p.error),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: p.accent),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          borderSide: BorderSide(color: p.error, width: 1.6),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: p.accent, width: 1.6),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -184,7 +231,7 @@ abstract final class AppTheme {
           shape: buttonShape,
           textStyle: buttonText,
           foregroundColor: p.text,
-          side: BorderSide(color: dark ? p.border : const Color(0xFFDDDDDD)),
+          side: BorderSide(color: p.borderStrong),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -193,7 +240,7 @@ abstract final class AppTheme {
           foregroundColor: p.accent,
           textStyle: buttonText.copyWith(fontSize: 15),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusSmall),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
         ),
       ),
@@ -207,28 +254,42 @@ abstract final class AppTheme {
         style: SegmentedButton.styleFrom(
           minimumSize: const Size(0, 44),
           side: BorderSide(color: p.border),
-          selectedBackgroundColor: p.text,
-          selectedForegroundColor: p.background,
+          selectedBackgroundColor: p.accent,
+          selectedForegroundColor: p.onAccent,
           foregroundColor: p.text,
           textStyle: buttonText.copyWith(fontSize: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusSmall),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
           ),
         ),
       ),
+      // Выбранное везде — акцентом (как сегменты, дни недели, навигация):
+      // заливка акцентом, текст [AppPalette.onAccent]. Цвета подписи и рамки
+      // зависят от состояния, поэтому экранам ничего переопределять не нужно.
       chipTheme: ChipThemeData(
         backgroundColor: p.card,
-        selectedColor: p.text,
-        side: BorderSide(color: p.border),
-        labelStyle: text.labelLarge?.copyWith(fontSize: 14),
+        selectedColor: p.accent,
+        side: WidgetStateBorderSide.resolveWith(
+          (s) => BorderSide(
+            color: s.contains(WidgetState.selected) ? p.accent : p.border,
+          ),
+        ),
+        labelStyle: text.labelLarge?.copyWith(
+          fontSize: 14,
+          color: WidgetStateColor.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? p.onAccent : p.text,
+          ),
+        ),
         secondaryLabelStyle: text.labelLarge?.copyWith(
           fontSize: 14,
-          color: p.background,
+          color: p.onAccent,
         ),
-        checkmarkColor: p.background,
+        checkmarkColor: p.onAccent,
         showCheckmark: false,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+        ),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: p.text,
@@ -241,7 +302,7 @@ abstract final class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: p.card,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.dialog)),
         titleTextStyle: text.titleLarge,
         contentTextStyle: text.bodyMedium?.copyWith(color: p.textSecondary),
       ),
@@ -252,7 +313,7 @@ abstract final class AppTheme {
         showDragHandle: true,
         dragHandleColor: p.border,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
         ),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
@@ -262,16 +323,16 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: dark ? const Color(0xFFF5F5F5) : const Color(0xFF222222),
+        backgroundColor: p.inverse,
         contentTextStyle: text.bodyMedium?.copyWith(
-          color: dark ? const Color(0xFF222222) : Colors.white,
+          color: p.onInverse,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: p.text,
+        labelColor: p.accent,
         unselectedLabelColor: p.textSecondary,
-        indicatorColor: p.text,
+        indicatorColor: p.accent,
         dividerColor: p.border,
         labelStyle: text.titleSmall,
         unselectedLabelStyle: text.titleSmall,

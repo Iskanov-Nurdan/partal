@@ -831,7 +831,7 @@ as String?,
 /// @nodoc
 mixin _$JournalStudentDto {
 
- String get id; String get fio; Map<String, String> get marks;
+ String get id; String get fio; Map<String, String> get marks; Map<String, String> get workedOff;
 /// Create a copy of JournalStudentDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -844,16 +844,16 @@ $JournalStudentDtoCopyWith<JournalStudentDto> get copyWith => _$JournalStudentDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is JournalStudentDto&&(identical(other.id, id) || other.id == id)&&(identical(other.fio, fio) || other.fio == fio)&&const DeepCollectionEquality().equals(other.marks, marks));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is JournalStudentDto&&(identical(other.id, id) || other.id == id)&&(identical(other.fio, fio) || other.fio == fio)&&const DeepCollectionEquality().equals(other.marks, marks)&&const DeepCollectionEquality().equals(other.workedOff, workedOff));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,fio,const DeepCollectionEquality().hash(marks));
+int get hashCode => Object.hash(runtimeType,id,fio,const DeepCollectionEquality().hash(marks),const DeepCollectionEquality().hash(workedOff));
 
 @override
 String toString() {
-  return 'JournalStudentDto(id: $id, fio: $fio, marks: $marks)';
+  return 'JournalStudentDto(id: $id, fio: $fio, marks: $marks, workedOff: $workedOff)';
 }
 
 
@@ -864,7 +864,7 @@ abstract mixin class $JournalStudentDtoCopyWith<$Res>  {
   factory $JournalStudentDtoCopyWith(JournalStudentDto value, $Res Function(JournalStudentDto) _then) = _$JournalStudentDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String fio, Map<String, String> marks
+ String id, String fio, Map<String, String> marks, Map<String, String> workedOff
 });
 
 
@@ -881,11 +881,12 @@ class _$JournalStudentDtoCopyWithImpl<$Res>
 
 /// Create a copy of JournalStudentDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fio = null,Object? marks = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fio = null,Object? marks = null,Object? workedOff = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,fio: null == fio ? _self.fio : fio // ignore: cast_nullable_to_non_nullable
 as String,marks: null == marks ? _self.marks : marks // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,workedOff: null == workedOff ? _self.workedOff : workedOff // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,
   ));
 }
@@ -971,10 +972,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String fio,  Map<String, String> marks)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String fio,  Map<String, String> marks,  Map<String, String> workedOff)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _JournalStudentDto() when $default != null:
-return $default(_that.id,_that.fio,_that.marks);case _:
+return $default(_that.id,_that.fio,_that.marks,_that.workedOff);case _:
   return orElse();
 
 }
@@ -992,10 +993,10 @@ return $default(_that.id,_that.fio,_that.marks);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String fio,  Map<String, String> marks)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String fio,  Map<String, String> marks,  Map<String, String> workedOff)  $default,) {final _that = this;
 switch (_that) {
 case _JournalStudentDto():
-return $default(_that.id,_that.fio,_that.marks);case _:
+return $default(_that.id,_that.fio,_that.marks,_that.workedOff);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1012,10 +1013,10 @@ return $default(_that.id,_that.fio,_that.marks);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String fio,  Map<String, String> marks)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String fio,  Map<String, String> marks,  Map<String, String> workedOff)?  $default,) {final _that = this;
 switch (_that) {
 case _JournalStudentDto() when $default != null:
-return $default(_that.id,_that.fio,_that.marks);case _:
+return $default(_that.id,_that.fio,_that.marks,_that.workedOff);case _:
   return null;
 
 }
@@ -1026,8 +1027,8 @@ return $default(_that.id,_that.fio,_that.marks);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _JournalStudentDto implements JournalStudentDto {
-  const _JournalStudentDto({required this.id, required this.fio, final  Map<String, String> marks = const <String, String>{}}): _marks = marks;
+class _JournalStudentDto extends JournalStudentDto {
+  const _JournalStudentDto({required this.id, required this.fio, final  Map<String, String> marks = const <String, String>{}, final  Map<String, String> workedOff = const <String, String>{}}): _marks = marks,_workedOff = workedOff,super._();
   factory _JournalStudentDto.fromJson(Map<String, dynamic> json) => _$JournalStudentDtoFromJson(json);
 
 @override final  String id;
@@ -1037,6 +1038,13 @@ class _JournalStudentDto implements JournalStudentDto {
   if (_marks is EqualUnmodifiableMapView) return _marks;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableMapView(_marks);
+}
+
+ final  Map<String, String> _workedOff;
+@override@JsonKey() Map<String, String> get workedOff {
+  if (_workedOff is EqualUnmodifiableMapView) return _workedOff;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_workedOff);
 }
 
 
@@ -1053,16 +1061,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _JournalStudentDto&&(identical(other.id, id) || other.id == id)&&(identical(other.fio, fio) || other.fio == fio)&&const DeepCollectionEquality().equals(other._marks, _marks));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _JournalStudentDto&&(identical(other.id, id) || other.id == id)&&(identical(other.fio, fio) || other.fio == fio)&&const DeepCollectionEquality().equals(other._marks, _marks)&&const DeepCollectionEquality().equals(other._workedOff, _workedOff));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,fio,const DeepCollectionEquality().hash(_marks));
+int get hashCode => Object.hash(runtimeType,id,fio,const DeepCollectionEquality().hash(_marks),const DeepCollectionEquality().hash(_workedOff));
 
 @override
 String toString() {
-  return 'JournalStudentDto(id: $id, fio: $fio, marks: $marks)';
+  return 'JournalStudentDto(id: $id, fio: $fio, marks: $marks, workedOff: $workedOff)';
 }
 
 
@@ -1073,7 +1081,7 @@ abstract mixin class _$JournalStudentDtoCopyWith<$Res> implements $JournalStuden
   factory _$JournalStudentDtoCopyWith(_JournalStudentDto value, $Res Function(_JournalStudentDto) _then) = __$JournalStudentDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String fio, Map<String, String> marks
+ String id, String fio, Map<String, String> marks, Map<String, String> workedOff
 });
 
 
@@ -1090,11 +1098,12 @@ class __$JournalStudentDtoCopyWithImpl<$Res>
 
 /// Create a copy of JournalStudentDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fio = null,Object? marks = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fio = null,Object? marks = null,Object? workedOff = null,}) {
   return _then(_JournalStudentDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,fio: null == fio ? _self.fio : fio // ignore: cast_nullable_to_non_nullable
 as String,marks: null == marks ? _self._marks : marks // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,workedOff: null == workedOff ? _self._workedOff : workedOff // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,
   ));
 }

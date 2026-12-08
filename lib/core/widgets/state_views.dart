@@ -26,7 +26,7 @@ class ErrorView extends StatelessWidget {
     };
     return EmptyView(
       icon: icon,
-      tone: StatusTone.error,
+      tone: StatusTone.alert,
       title: failureText(context, error),
       action: onRetry == null
           ? null
@@ -114,30 +114,12 @@ class OfflineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final date = DateFormat.MMMd(locale).add_Hm().format(updatedAt);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: p.warningSoft,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Icon(LucideIcons.cloudOff, size: 18, color: p.warning),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              context.l10n.offlineBanner(date),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: p.text,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
+    return AppNotice(
+      text: context.l10n.offlineBanner(date),
+      tone: StatusTone.neutral,
+      icon: LucideIcons.cloudOff,
     );
   }
 }

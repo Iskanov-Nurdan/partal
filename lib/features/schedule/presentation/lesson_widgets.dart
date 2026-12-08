@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/router/routes.dart';
+import '../../../core/widgets/design_system.dart';
+import '../../auth/presentation/providers/auth_controller.dart';
 import '../domain/schedule.dart';
 
 String lessonTypeLabel(AppLocalizations l10n, LessonType t) => switch (t) {
@@ -13,12 +17,8 @@ String lessonTypeLabel(AppLocalizations l10n, LessonType t) => switch (t) {
   LessonType.other => l10n.lessonOther,
 };
 
-StatusTone lessonTone(LessonType t) => switch (t) {
-  LessonType.lecture => StatusTone.accent,
-  LessonType.practice => StatusTone.success,
-  LessonType.lab => StatusTone.warning,
-  LessonType.other => StatusTone.neutral,
-};
+/// Вид занятия различается подписью, а не цветом: все — нейтральные.
+StatusTone lessonTone(LessonType t) => StatusTone.neutral;
 
 String pairLabel(AppLocalizations l10n, LessonBlock b) => b.isDouble
     ? l10n.pairRange(b.firstPair, b.lastPair)
@@ -29,7 +29,8 @@ String hm(BuildContext context, DateTime t) =>
 
 /// Карточка занятия (ScheduleCard): вид, номер пары, предмет, аудитория,
 /// преподаватель или группа, подгруппа, числитель / знаменатель.
-class ScheduleCard extends StatelessWidget {
+/// Нажатие открывает экран «Подробно о занятии».
+class ScheduleCard extends ConsumerWidget {
   const ScheduleCard({
     super.key,
     required this.block,
@@ -44,15 +45,17 @@ class ScheduleCard extends StatelessWidget {
   final bool showTime;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final p = AppPalette.of(context);
     final l = block.first;
     final live = block.isNow(now);
+    final teacher = ref.watch(currentUserProvider)?.isTeacher ?? false;
 
     return AppCard(
       borderColor: live ? p.accent : null,
+      onTap: () => context.push(Routes.lesson(block.date, l.id, teacher: teacher)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

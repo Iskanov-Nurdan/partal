@@ -8,11 +8,8 @@ import '../../../core/i18n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/storage/local_cache.dart';
 import '../../../core/utils/launch.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../../core/widgets/failure_text.dart';
-import '../../../core/widgets/ui.dart';
 import '../../grades/presentation/grade_widgets.dart';
 import '../data/staff_data.dart';
 import '../domain/staff_rules.dart';
@@ -152,7 +149,7 @@ class _CriteriaSummary extends StatelessWidget {
               ),
               StatusBadge(
                 label: d.approved ? l10n.approved : l10n.notApproved,
-                tone: d.approved ? StatusTone.success : StatusTone.warning,
+                tone: d.approved ? StatusTone.accent : StatusTone.neutral,
                 icon: d.approved ? LucideIcons.check : LucideIcons.hourglass,
                 dense: true,
               ),
@@ -254,7 +251,7 @@ class _CriteriaRow extends StatelessWidget {
           Icon(
             it.checked ? LucideIcons.circleCheck : LucideIcons.circle,
             size: 20,
-            color: it.checked ? p.success : p.textSecondary,
+            color: it.checked ? p.accent : p.textSecondary,
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -479,7 +476,7 @@ class TestThemesScreen extends ConsumerWidget {
                 if (context.mounted) Navigator.of(context).pop();
               } catch (e) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failureText(context, e))));
+                  showAppSnackBar(context, failureText(context, e));
                 }
               }
             },
@@ -526,7 +523,7 @@ class TestThemesScreen extends ConsumerWidget {
                         await ref.read(staffEditorProvider).deleteTheme(testId, t.id);
                       } catch (e) {
                         if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failureText(context, e))));
+                          showAppSnackBar(context, failureText(context, e));
                         }
                       }
                     },
@@ -600,7 +597,7 @@ class ThemeQuestionsScreen extends ConsumerWidget {
                           Icon(
                             n == q.rightAnswerNumber ? LucideIcons.circleCheck : LucideIcons.circle,
                             size: 18,
-                            color: n == q.rightAnswerNumber ? p.success : p.textSecondary,
+                            color: n == q.rightAnswerNumber ? p.accent : p.textSecondary,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
@@ -663,9 +660,7 @@ class ReportsScreen extends ConsumerWidget {
                           onTap: () {
                             final link = r.fullReportLink;
                             if (link == null || link.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(l10n.reportUnavailable)),
-                              );
+                              showAppSnackBar(context, l10n.reportUnavailable);
                               return;
                             }
                             openExternal(context, Uri.parse(link));
@@ -678,7 +673,7 @@ class ReportsScreen extends ConsumerWidget {
                                 const SizedBox(width: 14),
                                 Expanded(child: Text(r.reportName, style: theme.textTheme.bodyLarge)),
                                 if (r.isFavorite)
-                                  Icon(LucideIcons.star, size: 18, color: p.warning),
+                                  Icon(LucideIcons.star, size: 18, color: p.accent),
                                 const SizedBox(width: 6),
                                 Icon(LucideIcons.externalLink, size: 18, color: p.textSecondary),
                               ],

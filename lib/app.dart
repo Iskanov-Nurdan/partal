@@ -12,7 +12,7 @@ class OshtuApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
-    debugShowCheckedModeBanner: false,
+    debugShowCheckedModeBanner: true,
     onGenerateTitle: (context) => context.l10n.appTitle,
     theme: AppTheme.light(),
     darkTheme: AppTheme.dark(),

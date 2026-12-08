@@ -7,10 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/i18n/l10n.dart';
 import '../../../core/utils/launch.dart';
 import '../../../core/widgets/failure_text.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../grades/presentation/grade_widgets.dart';
 import '../data/staff_data.dart';
 import '../domain/staff_rules.dart';
@@ -31,50 +28,15 @@ String staffErrorText(BuildContext context, StaffEditError e) {
   };
 }
 
-void _snack(BuildContext context, String text) =>
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+void _snack(BuildContext context, String text) => showAppSnackBar(context, text);
 
 /// Подтверждение удаления (как confirm("Удалить запись?") на портале).
-Future<bool> confirmDelete(BuildContext context) async {
-  final l10n = context.l10n;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l10n.deleteConfirm),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
-        TextButton(
-          style: TextButton.styleFrom(foregroundColor: AppPalette.of(ctx).error),
-          onPressed: () => Navigator.pop(ctx, true),
-          child: Text(l10n.delete),
-        ),
-      ],
-    ),
-  );
-  return ok ?? false;
-}
-
-class _ErrorBox extends StatelessWidget {
-  const _ErrorBox(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: p.errorSoft, borderRadius: BorderRadius.circular(14)),
-      child: Row(
-        children: [
-          Icon(LucideIcons.circleAlert, size: 20, color: p.error),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: p.text))),
-        ],
-      ),
-    );
-  }
-}
+Future<bool> confirmDelete(BuildContext context) => showConfirmDialog(
+  context,
+  title: context.l10n.deleteConfirm,
+  confirmLabel: context.l10n.delete,
+  destructive: true,
+);
 
 // ============================ Пункт анкеты ============================
 
@@ -218,7 +180,7 @@ class _CriteriaItemScreenState extends ConsumerState<CriteriaItemScreen> {
                   ],
                   const SizedBox(height: 16),
                   if (!editable) ...[
-                    _ErrorBox(l10n.criteriaLocked),
+                    AppNotice(text: l10n.criteriaLocked, tone: StatusTone.neutral, icon: LucideIcons.lock),
                     const SizedBox(height: 16),
                   ],
                   AppCard(
@@ -323,7 +285,7 @@ class _CriteriaItemScreenState extends ConsumerState<CriteriaItemScreen> {
                                 trailing: editable
                                     ? IconButton(
                                         tooltip: l10n.delete,
-                                        icon: Icon(LucideIcons.trash2, size: 20, color: p.error),
+                                        icon: Icon(LucideIcons.trash2, size: 20, color: p.accent),
                                         onPressed: () => _deleteLink(l),
                                       )
                                     : null,
@@ -337,7 +299,7 @@ class _CriteriaItemScreenState extends ConsumerState<CriteriaItemScreen> {
                   ],
                   if (_error != null) ...[
                     const SizedBox(height: 16),
-                    _ErrorBox(_error!),
+                    AppNotice(text: _error!),
                   ],
                   if (editable) ...[
                     const SizedBox(height: 24),
@@ -411,14 +373,7 @@ class _LinkDialogState extends State<_LinkDialog> {
           ),
         ],
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
-        FilledButton(
-          style: FilledButton.styleFrom(minimumSize: const Size(64, 44)),
-          onPressed: _ok,
-          child: Text(l10n.save),
-        ),
-      ],
+      actions: dialogActions(context, confirmLabel: l10n.save, onConfirm: _ok),
     );
   }
 }
@@ -538,7 +493,7 @@ class _TestFormState extends ConsumerState<_TestForm> {
                 value: _archive,
                 onChanged: (v) => setState(() => _archive = v),
               ),
-              if (_error != null) ...[const SizedBox(height: 8), _ErrorBox(_error!)],
+              if (_error != null) ...[const SizedBox(height: 8), AppNotice(text: _error!)],
               const SizedBox(height: 16),
               AppButton(label: l10n.save, loading: _saving, onPressed: _save),
             ],
@@ -621,14 +576,12 @@ class _ThemeDialogState extends ConsumerState<_ThemeDialog> {
           ),
         ],
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
-        FilledButton(
-          style: FilledButton.styleFrom(minimumSize: const Size(64, 44)),
-          onPressed: _saving ? null : _save,
-          child: Text(l10n.save),
-        ),
-      ],
+      actions: dialogActions(
+        context,
+        confirmLabel: l10n.save,
+        onConfirm: _save,
+        loading: _saving,
+      ),
     );
   }
 }
@@ -752,7 +705,7 @@ class _QuestionEditScreenState extends ConsumerState<QuestionEditScreen> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(
                           children: [
-                            Radio<int>(value: i + 1, activeColor: p.success),
+                            Radio<int>(value: i + 1, activeColor: p.accent),
                             const SizedBox(width: 4),
                             Expanded(
                               child: TextField(
@@ -770,7 +723,7 @@ class _QuestionEditScreenState extends ConsumerState<QuestionEditScreen> {
                   ],
                 ),
               ),
-              if (_error != null) ...[const SizedBox(height: 8), _ErrorBox(_error!)],
+              if (_error != null) ...[const SizedBox(height: 8), AppNotice(text: _error!)],
               const SizedBox(height: 16),
               AppButton(label: l10n.save, loading: _saving, onPressed: _save),
             ],

@@ -27,7 +27,7 @@ class SkeletonBox extends StatelessWidget {
     super.key,
     this.width,
     required this.height,
-    this.radius = 8,
+    this.radius = AppRadius.xs,
   });
 
   final double? width;
@@ -67,11 +67,11 @@ class ListSkeleton extends StatelessWidget {
       child: Column(
         children: [
           if (header != null) ...[
-            SkeletonBox(height: header!, radius: AppSpacing.radiusCard),
+            SkeletonBox(height: header!, radius: AppRadius.card),
             const SizedBox(height: 16),
           ],
           for (var i = 0; i < count; i++) ...[
-            SkeletonBox(height: itemHeight, radius: AppSpacing.radiusCard),
+            SkeletonBox(height: itemHeight, radius: AppRadius.card),
             const SizedBox(height: 12),
           ],
         ],

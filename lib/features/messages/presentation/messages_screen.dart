@@ -6,10 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../announcements/presentation/announcements_screen.dart';
 import '../../auth/presentation/providers/auth_controller.dart';
 import '../data/messages_data.dart';

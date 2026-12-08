@@ -249,11 +249,17 @@ final gradebookProvider = FutureProvider.family<DataResult<Gradebook>, String>(
 final currentGradebookProvider = FutureProvider<DataResult<Gradebook>>((
   ref,
 ) async {
-  final semesters = (await ref.watch(studentSemestersProvider.future)).data;
-  final current = semesters.firstWhere(
-    (s) => s.isCurrent,
-    orElse: () => semesters.first,
-  );
+  final result = await ref.watch(studentSemestersProvider.future);
+  final semesters = result.data;
+  final current = semesters.where((s) => s.isCurrent).firstOrNull ?? semesters.firstOrNull;
+  // Семестров ещё нет (первокурсник до начала занятий) — пустая зачётка
+  if (current == null) {
+    return DataResult(
+      const Gradebook(items: []),
+      updatedAt: result.updatedAt,
+      fromCache: result.fromCache,
+    );
+  }
   return ref.watch(gradebookProvider(current.id).future);
 });
 

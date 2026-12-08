@@ -44,6 +44,27 @@ abstract class JournalSubjectDto with _$JournalSubjectDto {
       _$JournalSubjectDtoFromJson(json);
 }
 
+/// Отметка в журнале: нет отметки, оценка, пропуск (НБ) или отработанный
+/// пропуск (с оценкой за отработку, если она есть).
+@immutable
+class JournalMark {
+  const JournalMark.none() : kind = JournalMarkKind.none, value = null;
+  const JournalMark.grade(String this.value) : kind = JournalMarkKind.grade;
+  const JournalMark.absent() : kind = JournalMarkKind.absent, value = null;
+
+  /// [value] — оценка за отработку (null — отработано без оценки).
+  const JournalMark.workedOff(this.value) : kind = JournalMarkKind.workedOff;
+
+  final JournalMarkKind kind;
+  final String? value;
+
+  /// Пропуск, который ещё не отработан.
+  bool get isAbsent => kind == JournalMarkKind.absent;
+  bool get isWorkedOff => kind == JournalMarkKind.workedOff;
+}
+
+enum JournalMarkKind { none, grade, absent, workedOff }
+
 /// Занятие по рабочему плану (get-el-journal-work-plan-by-date).
 @freezed
 abstract class JournalLessonDto with _$JournalLessonDto {
@@ -59,15 +80,34 @@ abstract class JournalLessonDto with _$JournalLessonDto {
 }
 
 /// Студент и его отметки по занятиям
-/// (get-el-journal-work-plan-student-list-and-mark): id занятия → отметка
-/// («5», «нб» …).
+/// (get-el-journal-work-plan-student-list-and-mark).
+///
+/// * [marks]: id занятия → отметка, как на портале («5», «+», «нб» …).
+/// * [workedOff]: id занятия → оценка за отработку — только для занятий,
+///   где «нб» отработана (get-el-journal-otrabotka-nb-list). Пустая строка —
+///   отработано без оценки. Отметка в [marks] при этом остаётся «нб».
+///
+/// Приложение отметки не меняет: выставляет и отрабатывает их портал.
 @freezed
 abstract class JournalStudentDto with _$JournalStudentDto {
+  const JournalStudentDto._();
+
   const factory JournalStudentDto({
     required String id,
     required String fio,
     @Default(<String, String>{}) Map<String, String> marks,
+    @Default(<String, String>{}) Map<String, String> workedOff,
   }) = _JournalStudentDto;
+
+  /// Отметка студента на занятии в разобранном виде.
+  JournalMark markOn(String lessonId) {
+    final raw = marks[lessonId]?.trim();
+    if (raw == null || raw.isEmpty) return const JournalMark.none();
+    if (raw.toLowerCase() != 'нб') return JournalMark.grade(raw);
+    final w = workedOff[lessonId];
+    if (w == null) return const JournalMark.absent();
+    return JournalMark.workedOff(w.trim().isEmpty ? null : w.trim());
+  }
 
   factory JournalStudentDto.fromJson(Map<String, dynamic> json) =>
       _$JournalStudentDtoFromJson(json);
@@ -266,6 +306,20 @@ class MockJournalApi implements JournalApi {
           lessonType: i.isEven ? 'lecture' : 'practice',
         ),
     ];
+    final marks = [
+      for (var s = 0; s < _count(groupId); s++)
+        {
+          for (final l in lessons)
+            if (rnd.nextInt(10) < 8)
+              l.id: switch (rnd.nextInt(12)) {
+                0 || 1 => 'нб',
+                2 => '3',
+                3 || 4 || 5 => '4',
+                6 || 7 || 8 => '5',
+                _ => '+',
+              },
+        },
+    ];
     return JournalDto(
       lessons: lessons,
       students: [
@@ -273,16 +327,12 @@ class MockJournalApi implements JournalApi {
           JournalStudentDto(
             id: '$groupId-s$s',
             fio: _students[s % _students.length],
-            marks: {
-              for (final l in lessons)
-                if (rnd.nextInt(10) < 8)
-                  l.id: switch (rnd.nextInt(12)) {
-                    0 => 'нб',
-                    1 || 2 => '3',
-                    3 || 4 || 5 => '4',
-                    6 || 7 || 8 => '5',
-                    _ => '+',
-                  },
+            marks: marks[s],
+            workedOff: {
+              // Часть пропусков уже отработана — с оценкой или без
+              for (final e in marks[s].entries)
+                if (e.value == 'нб' && rnd.nextInt(3) == 0)
+                  e.key: rnd.nextBool() ? '${3 + rnd.nextInt(3)}' : '',
             },
           ),
       ],
@@ -408,6 +458,30 @@ final journalProvider = FutureProvider.family<DataResult<JournalDto>, JournalKey
         ),
       ),
 );
+
+/// Предметы и группы текущего семестра — для главной преподавателя.
+final currentJournalSubjectsProvider =
+    FutureProvider<DataResult<({Semester? semester, List<JournalSubjectDto> subjects})>>((
+      ref,
+    ) async {
+      final result = await ref.watch(teacherSemestersProvider.future);
+      final semesters = result.data;
+      final current =
+          semesters.where((s) => s.isCurrent).firstOrNull ?? semesters.firstOrNull;
+      if (current == null) {
+        return DataResult(
+          (semester: null, subjects: const <JournalSubjectDto>[]),
+          updatedAt: result.updatedAt,
+          fromCache: result.fromCache,
+        );
+      }
+      final subjects = await ref.watch(journalSubjectsProvider(current.id).future);
+      return DataResult(
+        (semester: current, subjects: subjects.data),
+        updatedAt: subjects.updatedAt,
+        fromCache: subjects.fromCache,
+      );
+    });
 
 final vedomostProvider = FutureProvider.family<DataResult<VedomostDto>, JournalKey>(
   (ref, k) => ref

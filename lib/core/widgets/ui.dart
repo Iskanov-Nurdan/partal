@@ -6,7 +6,7 @@ import '../theme/app_palette.dart';
 import '../theme/app_theme.dart';
 
 export '../theme/app_palette.dart' show AppPalette, StatusTone;
-export '../theme/app_theme.dart' show AppSpacing;
+export '../theme/app_theme.dart' show AppMotion, AppRadius, AppSpacing;
 
 // ============================================================================
 // Кнопки
@@ -25,6 +25,7 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.expand = true,
+    this.dense = false,
   });
 
   const AppButton.secondary({
@@ -34,7 +35,18 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.expand = true,
+    this.dense = false,
   }) : variant = AppButtonVariant.secondary;
+
+  const AppButton.danger({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.loading = false,
+    this.expand = true,
+    this.dense = false,
+  }) : variant = AppButtonVariant.danger;
 
   const AppButton.text({
     super.key,
@@ -43,7 +55,8 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.expand = false,
-  }) : variant = AppButtonVariant.text;
+  }) : variant = AppButtonVariant.text,
+       dense = true;
 
   final String label;
   final VoidCallback? onPressed;
@@ -53,6 +66,9 @@ class AppButton extends StatelessWidget {
 
   /// Растянуть на всю ширину.
   final bool expand;
+
+  /// Компактная высота (44) — для диалогов и панелей.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -67,13 +83,13 @@ class AppButton extends StatelessWidget {
 
     final fg = switch (variant) {
       AppButtonVariant.primary => scheme.onPrimary,
-      AppButtonVariant.danger => Colors.white,
+      AppButtonVariant.danger => p.onAccent,
       AppButtonVariant.secondary => p.text,
       AppButtonVariant.text => p.accent,
     };
 
     final child = AnimatedSwitcher(
-      duration: const Duration(milliseconds: 180),
+      duration: AppMotion.fast,
       child: loading
           ? SizedBox.square(
               key: const ValueKey('loading'),
@@ -96,7 +112,10 @@ class AppButton extends StatelessWidget {
             ),
     );
 
-    final minSize = Size(expand ? double.infinity : 64, AppSpacing.buttonHeight);
+    final minSize = Size(
+      expand ? double.infinity : 64,
+      dense ? AppSpacing.buttonHeightDense : AppSpacing.buttonHeight,
+    );
     final Widget button = switch (variant) {
       AppButtonVariant.primary => FilledButton(
         onPressed: onTap,
@@ -107,8 +126,8 @@ class AppButton extends StatelessWidget {
         onPressed: onTap,
         style: FilledButton.styleFrom(
           minimumSize: minSize,
-          backgroundColor: p.error,
-          foregroundColor: Colors.white,
+          backgroundColor: p.accent,
+          foregroundColor: fg,
         ),
         child: child,
       ),
@@ -120,7 +139,10 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.text => TextButton(
         onPressed: onTap,
         style: TextButton.styleFrom(
-          minimumSize: Size(expand ? double.infinity : 44, 44),
+          minimumSize: Size(
+            expand ? double.infinity : AppSpacing.tapTarget,
+            AppSpacing.tapTarget,
+          ),
         ),
         child: child,
       ),
@@ -160,7 +182,7 @@ class AppIconButton extends StatelessWidget {
       child: InkWell(
         onTap: onPressed,
         child: SizedBox.square(
-          dimension: 44,
+          dimension: AppSpacing.tapTarget,
           child: Icon(icon, size: 20, color: p.text),
         ),
       ),
@@ -177,7 +199,7 @@ class AppIconButton extends StatelessWidget {
               top: -2,
               child: AnimatedScale(
                 scale: 1,
-                duration: const Duration(milliseconds: 200),
+                duration: AppMotion.normal,
                 child: CountBadge(count: badge),
               ),
             ),
@@ -201,15 +223,15 @@ class CountBadge extends StatelessWidget {
       height: 18,
       padding: const EdgeInsets.symmetric(horizontal: 5),
       decoration: BoxDecoration(
-        color: p.error,
+        color: p.accent,
         borderRadius: BorderRadius.circular(9),
         border: Border.all(color: p.background, width: 2),
       ),
       alignment: Alignment.center,
       child: Text(
         count > 99 ? '99+' : '$count',
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: p.onAccent,
           fontSize: 10,
           fontWeight: FontWeight.w700,
           height: 1,
@@ -254,7 +276,7 @@ class _PressableState extends State<_Pressable> {
 // Карточки и секции
 // ============================================================================
 
-/// Карточка: белый фон, тонкая рамка, скругление 18. С [onTap] — нажимается.
+/// Карточка: фон [AppPalette.card], тонкая рамка, скругление [AppRadius.card]. С [onTap] — нажимается.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -274,7 +296,7 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = AppPalette.of(context);
-    final radius = BorderRadius.circular(AppSpacing.radiusCard);
+    final radius = BorderRadius.circular(AppRadius.card);
     final card = Material(
       color: color ?? p.card,
       shape: RoundedRectangleBorder(
@@ -366,7 +388,7 @@ class StatusBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: tone.background(p),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.xs),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -389,6 +411,58 @@ class StatusBadge extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Плашка-уведомление: иконка и текст на мягкой подложке тона
+/// (ошибка формы, подсказка, предупреждение).
+class AppNotice extends StatelessWidget {
+  const AppNotice({
+    super.key,
+    required this.text,
+    this.tone = StatusTone.alert,
+    this.icon,
+  });
+
+  final String text;
+  final StatusTone tone;
+
+  /// По умолчанию — по тону: ошибка — «!», акцент — «✓», нейтральный — «i».
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    final effectiveIcon =
+        icon ??
+        switch (tone) {
+          StatusTone.alert => LucideIcons.circleAlert,
+          StatusTone.accent => LucideIcons.circleCheck,
+          StatusTone.neutral => LucideIcons.info,
+        };
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.notice),
+        decoration: BoxDecoration(
+          // Плашка всегда мягкая: «внимание» отличает иконка, а не заливка
+          color: tone == StatusTone.alert ? p.accentSoft : tone.background(p),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Row(
+          children: [
+            Icon(effectiveIcon, size: 20, color: tone.ink(p)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                text,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: p.text),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -459,7 +533,7 @@ class MenuRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Row(
             children: [
-              Icon(icon, size: 22, color: destructive ? p.error : p.text),
+              Icon(icon, size: 22, color: destructive ? p.accent : p.text),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -468,7 +542,7 @@ class MenuRow extends StatelessWidget {
                     Text(
                       title,
                       style: theme.textTheme.bodyLarge?.copyWith(
-                        color: destructive ? p.error : p.text,
+                        color: destructive ? p.accent : p.text,
                       ),
                     ),
                     if (subtitle != null)
@@ -628,12 +702,81 @@ class AppProgressBar extends StatelessWidget {
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: value.clamp(0, 1)),
         duration: const Duration(milliseconds: 600),
-        curve: Curves.easeOutCubic,
+        curve: AppMotion.curve,
         builder: (_, v, _) => LinearProgressIndicator(
           value: v,
           minHeight: height,
           color: color ?? p.accent,
           backgroundColor: p.muted,
+        ),
+      ),
+    );
+  }
+}
+
+/// Показатель для [StatGroup]: крупное число и подпись под ним.
+class StatItem {
+  const StatItem({required this.value, required this.label, this.tone});
+
+  final String value;
+  final String label;
+
+  /// Цвет числа (например, ошибка при долгах); null — обычный текст.
+  final StatusTone? tone;
+}
+
+/// Сводка из 2–4 показателей в один ряд на мягком фоне, с разделителями.
+/// С [onTap] нажимается целиком.
+class StatGroup extends StatelessWidget {
+  const StatGroup({super.key, required this.items, this.onTap});
+
+  final List<StatItem> items;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AppPalette.of(context);
+    final theme = Theme.of(context);
+    return AppCard(
+      color: p.backgroundSecondary,
+      borderColor: Colors.transparent,
+      onTap: onTap,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, item) in items.indexed) ...[
+              if (i > 0) VerticalDivider(width: 1, thickness: 1, color: p.border),
+              Expanded(
+                child: Semantics(
+                  label: '${item.label}: ${item.value}',
+                  excludeSemantics: true,
+                  child: Column(
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          item.value,
+                          style: numberStyle(
+                            context,
+                            size: 22,
+                            color: item.tone?.ink(p),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        item.label,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );

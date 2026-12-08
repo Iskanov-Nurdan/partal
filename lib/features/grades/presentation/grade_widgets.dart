@@ -2,17 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../domain/grades.dart';
 
 extension GradeTone on GradeEntry {
-  /// Нет допуска — красный, иначе цвет по оценке портала.
+  /// Нет допуска или «не сдано» — сплошной акцент, сдано — мягкий акцент, «удовл.» и
+  /// ожидание — нейтральный.
   StatusTone get tone => !admitted
-      ? StatusTone.error
+      ? StatusTone.alert
       : switch (outcome) {
-          GradeOutcome.passed => StatusTone.success,
-          GradeOutcome.satisfactory => StatusTone.warning,
-          GradeOutcome.failed => StatusTone.error,
+          GradeOutcome.passed => StatusTone.accent,
+          GradeOutcome.satisfactory => StatusTone.neutral,
+          GradeOutcome.failed => StatusTone.alert,
           GradeOutcome.pending => StatusTone.neutral,
         };
 }
@@ -39,7 +40,7 @@ class GradeCard extends StatelessWidget {
     final p = AppPalette.of(context);
     final e = entry;
     final tone = e.tone;
-    final totalColor = e.total == null ? p.textSecondary : tone.foreground(p);
+    final totalColor = e.total == null ? p.textSecondary : tone.ink(p);
 
     return AppCard(
       child: Column(
@@ -89,7 +90,7 @@ class GradeCard extends StatelessWidget {
               if (!e.admitted)
                 StatusBadge(
                   label: l10n.noAdmissionNb,
-                  tone: StatusTone.error,
+                  tone: StatusTone.alert,
                   icon: LucideIcons.circleAlert,
                 ),
               if (e.estimationName != null)
@@ -121,7 +122,7 @@ class _ScoreCell extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: p.backgroundSecondary,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,8 +164,8 @@ class AdmissionCard extends StatelessWidget {
     final ok = a.admitted;
 
     return AppCard(
-      color: ok ? null : p.errorSoft,
-      borderColor: ok ? null : p.error.withValues(alpha: 0.35),
+      color: ok ? null : p.accentSoft,
+      borderColor: ok ? null : p.accent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -172,7 +173,7 @@ class AdmissionCard extends StatelessWidget {
             children: [
               IconTile(
                 icon: ok ? LucideIcons.shieldCheck : LucideIcons.shieldAlert,
-                tone: ok ? StatusTone.success : StatusTone.error,
+                tone: ok ? StatusTone.accent : StatusTone.alert,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -183,7 +184,7 @@ class AdmissionCard extends StatelessWidget {
                     Text(
                       ok ? l10n.admissionYes : l10n.admissionNo,
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: ok ? p.text : p.error,
+                        color: ok ? p.text : p.accent,
                       ),
                     ),
                   ],
@@ -202,7 +203,7 @@ class AdmissionCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: p.card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,9 +267,42 @@ class _AdmissionLine extends StatelessWidget {
         Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
         StatusBadge(
           label: ok ? l10n.admissionOpen : l10n.admissionClosed,
-          tone: ok ? StatusTone.success : StatusTone.error,
+          tone: ok ? StatusTone.accent : StatusTone.alert,
           icon: ok ? LucideIcons.check : LucideIcons.x,
           dense: true,
+        ),
+      ],
+    );
+  }
+}
+
+/// Сводка по зачётке: средний итоговый балл, выставленные итоги,
+/// предметы без допуска.
+class GradebookSummary extends StatelessWidget {
+  const GradebookSummary({super.key, required this.book, this.onTap});
+
+  final Gradebook book;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final avg = book.averageTotal;
+    return StatGroup(
+      onTap: onTap,
+      items: [
+        StatItem(
+          value: avg == null ? '—' : formatScore(context, (avg * 10).roundToDouble() / 10),
+          label: l10n.averageTotal,
+        ),
+        StatItem(
+          value: '${book.finished.length}/${book.items.length}',
+          label: l10n.finalsSet,
+        ),
+        StatItem(
+          value: '${book.notAdmittedCount}',
+          label: l10n.noAdmissionShort,
+          tone: book.notAdmittedCount > 0 ? StatusTone.alert : null,
         ),
       ],
     );

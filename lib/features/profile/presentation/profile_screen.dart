@@ -8,8 +8,7 @@ import '../../../core/network/api_endpoints.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/settings/settings_providers.dart';
 import '../../../core/utils/launch.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../auth/domain/app_user.dart';
 import '../../auth/presentation/providers/auth_controller.dart';
 
@@ -224,25 +223,14 @@ class ProfileScreen extends ConsumerWidget {
 
   Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.logoutConfirm),
-        content: Text(l10n.logoutHint),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppPalette.of(ctx).error),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.logout),
-          ),
-        ],
-      ),
+    final ok = await showConfirmDialog(
+      context,
+      title: l10n.logoutConfirm,
+      message: l10n.logoutHint,
+      confirmLabel: l10n.logout,
+      destructive: true,
     );
-    if (ok == true) await ref.read(authControllerProvider.notifier).logout();
+    if (ok) await ref.read(authControllerProvider.notifier).logout();
   }
 }
 
@@ -302,53 +290,3 @@ class _PersonalData extends StatelessWidget {
     );
   }
 }
-
-/// Нижняя панель выбора одного варианта.
-Future<T?> showOptionsSheet<T>(
-  BuildContext context, {
-  required String title,
-  required T selected,
-  required List<(T value, String label, IconData? icon)> options,
-}) => showModalBottomSheet<T>(
-  context: context,
-  useRootNavigator: true,
-  builder: (ctx) {
-    final p = AppPalette.of(ctx);
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0, AppSpacing.page, 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Theme.of(ctx).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            for (final (value, label, icon) in options)
-              InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => Navigator.pop(ctx, value),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
-                  child: Row(
-                    children: [
-                      if (icon != null) ...[
-                        Icon(icon, size: 22),
-                        const SizedBox(width: 16),
-                      ],
-                      Expanded(child: Text(label, style: Theme.of(ctx).textTheme.bodyLarge)),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 150),
-                        child: value == selected
-                            ? Icon(LucideIcons.check, key: const ValueKey(1), color: p.accent)
-                            : const SizedBox(key: ValueKey(0), width: 24),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  },
-);

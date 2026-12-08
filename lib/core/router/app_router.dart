@@ -11,12 +11,12 @@ import '../../features/directory/presentation/directory_screens.dart';
 import '../../features/elearning/presentation/elearning_screens.dart';
 import '../../features/grades/presentation/grades_screen.dart';
 import '../../features/home/presentation/role_shell.dart';
-import '../../features/home/presentation/student_home_screen.dart';
-import '../../features/home/presentation/teacher_home_screen.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../features/journal/presentation/journal_screens.dart';
 import '../../features/messages/presentation/messages_screen.dart';
 import '../../features/profile/presentation/change_password_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/schedule/presentation/lesson_detail_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/staff/data/staff_data.dart';
 import '../../features/staff/presentation/staff_edit_screens.dart';
@@ -44,7 +44,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         navigatorContainerBuilder: animatedBranchContainer,
         builder: (_, _, shell) => RoleShell(navigationShell: shell, tabs: studentTabs),
         branches: [
-          _branch(Routes.studentHome, const StudentHomeScreen()),
+          _branch(Routes.studentHome, const HomeScreen()),
           _branch(Routes.studentSchedule, const ScheduleScreen()),
           _branch(Routes.studentGrades, const GradesScreen()),
           _branch(Routes.studentNews, const AnnouncementsScreen(), [_announcementDetail()]),
@@ -75,30 +75,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         navigatorContainerBuilder: animatedBranchContainer,
         builder: (_, _, shell) => RoleShell(navigationShell: shell, tabs: teacherTabs),
         branches: [
-          _branch(Routes.teacherHome, const TeacherHomeScreen()),
+          _branch(Routes.teacherHome, const HomeScreen()),
           _branch(Routes.teacherSchedule, const ScheduleScreen()),
           _branch(Routes.teacherJournal, const JournalScreen(), [
             GoRoute(
               path: 'group',
               parentNavigatorKey: _rootKey,
-              builder: (_, s) {
-                final q = s.uri.queryParameters;
-                return JournalGroupScreen(
-                  journalKey: (
-                    semesterId: q['semesterId'] ?? '',
-                    subjectId: q['subjectId'] ?? '',
-                    groupId: q['groupId'] ?? '',
-                  ),
-                  groupName: q['groupName'] ?? '',
-                  subjectName: q['subjectName'] ?? '',
-                );
-              },
+              builder: (_, s) => _journalGroup(s),
             ),
           ]),
           _branch(Routes.teacherNews, const AnnouncementsScreen(), [_announcementDetail()]),
           _branch(Routes.teacherProfile, const ProfileScreen()),
         ],
       ),
+      _page(Routes.journalGroupPage, _journalGroup),
       _page(Routes.otrabotki, (_) => const OtrabotkiScreen()),
       _page(Routes.resources, (_) => const ResourcesScreen()),
       _page(
@@ -165,7 +155,32 @@ List<RouteBase> _shared({required bool teacher}) => [
     ],
   ),
   _page(Routes.changePassword(teacher: teacher), (_) => const ChangePasswordScreen()),
+  _page(
+    '${Routes.root(teacher: teacher)}/lesson',
+    (s) => LessonDetailScreen(
+      date: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
+      lessonId: s.uri.queryParameters['id'] ?? '',
+    ),
+  ),
+  // Объявление, открытое с главной, — поверх текущей вкладки
+  _page(
+    '${Routes.root(teacher: teacher)}/announcement/:id',
+    (s) => AnnouncementDetailScreen(id: s.pathParameters['id']!),
+  ),
 ];
+
+Widget _journalGroup(GoRouterState s) {
+  final q = s.uri.queryParameters;
+  return JournalGroupScreen(
+    journalKey: (
+      semesterId: q['semesterId'] ?? '',
+      subjectId: q['subjectId'] ?? '',
+      groupId: q['groupId'] ?? '',
+    ),
+    groupName: q['groupName'] ?? '',
+    subjectName: q['subjectName'] ?? '',
+  );
+}
 
 GoRoute _criteriaItemRoute(CriteriaKind kind) => GoRoute(
   path: 'item/:id',

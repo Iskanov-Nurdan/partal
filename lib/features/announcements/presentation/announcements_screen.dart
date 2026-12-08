@@ -8,10 +8,7 @@ import '../../../core/i18n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/utils/json.dart';
 import '../../../core/widgets/failure_text.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../../auth/presentation/providers/auth_controller.dart';
 import '../data/announcements_data.dart';
 
@@ -136,7 +133,7 @@ class AnnouncementCard extends StatelessWidget {
     final p = AppPalette.of(context);
     return AppCard(
       onTap: onTap,
-      borderColor: ad.isImportant ? p.warning.withValues(alpha: 0.5) : null,
+      borderColor: ad.isImportant ? p.accent.withValues(alpha: 0.5) : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -145,7 +142,7 @@ class AnnouncementCard extends StatelessWidget {
               if (ad.isImportant) ...[
                 StatusBadge(
                   label: l10n.important,
-                  tone: StatusTone.warning,
+                  tone: StatusTone.accent,
                   icon: LucideIcons.pin,
                   dense: true,
                 ),
@@ -223,7 +220,7 @@ class AnnouncementDetailScreen extends ConsumerWidget {
                     alignment: Alignment.centerLeft,
                     child: StatusBadge(
                       label: l10n.important,
-                      tone: StatusTone.warning,
+                      tone: StatusTone.accent,
                       icon: LucideIcons.pin,
                     ),
                   ),

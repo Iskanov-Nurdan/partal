@@ -506,6 +506,24 @@ abstract class AppLocalizations {
   /// **'Вчера'**
   String get yesterday;
 
+  /// No description provided for @tomorrow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завтра'**
+  String get tomorrow;
+
+  /// No description provided for @lessonsDoneToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'На сегодня пары закончились'**
+  String get lessonsDoneToday;
+
+  /// No description provided for @noLessonsWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'На ближайшую неделю пар нет'**
+  String get noLessonsWeek;
+
   /// No description provided for @prevWeek.
   ///
   /// In ru, this message translates to:
@@ -1015,6 +1033,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'В группе нет студентов'**
   String get noStudents;
+
+  /// No description provided for @journalWorkedOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'из них отработанных НБ: {count}'**
+  String journalWorkedOff(int count);
+
+  /// No description provided for @markWorkedOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'НБ отработана'**
+  String get markWorkedOff;
+
+  /// No description provided for @markWorkedOffWith.
+  ///
+  /// In ru, this message translates to:
+  /// **'НБ отработана, оценка {mark}'**
+  String markWorkedOffWith(String mark);
+
+  /// No description provided for @markAbsent.
+  ///
+  /// In ru, this message translates to:
+  /// **'НБ, не отработана'**
+  String get markAbsent;
 
   /// No description provided for @journalAttendance.
   ///
@@ -1621,6 +1663,90 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Ответ {n}'**
   String answerN(int n);
+
+  /// No description provided for @lessonTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Занятие'**
+  String get lessonTitle;
+
+  /// No description provided for @lessonEnded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Занятие закончилось'**
+  String get lessonEnded;
+
+  /// No description provided for @lessonDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get lessonDate;
+
+  /// No description provided for @lessonTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время'**
+  String get lessonTime;
+
+  /// No description provided for @lessonRoom.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аудитория'**
+  String get lessonRoom;
+
+  /// No description provided for @lessonTeacher.
+  ///
+  /// In ru, this message translates to:
+  /// **'Преподаватель'**
+  String get lessonTeacher;
+
+  /// No description provided for @lessonGroup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Группа'**
+  String get lessonGroup;
+
+  /// No description provided for @lessonWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неделя'**
+  String get lessonWeek;
+
+  /// No description provided for @everyWeek.
+  ///
+  /// In ru, this message translates to:
+  /// **'Каждую неделю'**
+  String get everyWeek;
+
+  /// No description provided for @lessonAllOfSubject.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все занятия по предмету'**
+  String get lessonAllOfSubject;
+
+  /// No description provided for @lessonThis.
+  ///
+  /// In ru, this message translates to:
+  /// **'Это занятие'**
+  String get lessonThis;
+
+  /// No description provided for @lessonMaterials.
+  ///
+  /// In ru, this message translates to:
+  /// **'Материалы курса'**
+  String get lessonMaterials;
+
+  /// No description provided for @lessonNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Занятие не найдено в расписании'**
+  String get lessonNotFound;
+
+  /// No description provided for @lessonOpenJournal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал группы {group}'**
+  String lessonOpenJournal(String group);
 }
 
 class _AppLocalizationsDelegate

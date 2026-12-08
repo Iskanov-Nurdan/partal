@@ -4,9 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/contract_data.dart';
 
 /// Сумма в сомах: «68 000 сом».
@@ -79,7 +77,7 @@ class ContractSummaryCard extends StatelessWidget {
     final theme = Theme.of(context);
     final p = AppPalette.of(context);
     final c = contract;
-    final remainingColor = c.isPaid ? p.success : p.text;
+    final remainingColor = c.isPaid ? p.accent : p.text;
 
     return AppCard(
       onTap: onTap,
@@ -100,7 +98,7 @@ class ContractSummaryCard extends StatelessWidget {
               if (c.isPaid)
                 StatusBadge(
                   label: l10n.paidInFull,
-                  tone: StatusTone.success,
+                  tone: StatusTone.accent,
                   icon: LucideIcons.check,
                   dense: true,
                 )
@@ -124,7 +122,7 @@ class ContractSummaryCard extends StatelessWidget {
           const SizedBox(height: 16),
           AppProgressBar(
             value: c.paidRatio,
-            color: c.isPaid ? p.success : p.accent,
+            color: p.accent,
           ),
           const SizedBox(height: 8),
           Text(
@@ -195,7 +193,7 @@ class _PaymentRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
         children: [
-          const IconTile(icon: LucideIcons.receipt, tone: StatusTone.success, size: 40),
+          const IconTile(icon: LucideIcons.receipt, tone: StatusTone.neutral, size: 40),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -222,7 +220,7 @@ class _PaymentRow extends StatelessWidget {
           Text(
             '+${money(context, payment.sum)}',
             style: theme.textTheme.titleSmall?.copyWith(
-              color: AppPalette.of(context).success,
+              color: AppPalette.of(context).accent,
             ),
           ),
         ],

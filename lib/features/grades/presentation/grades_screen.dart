@@ -3,10 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/i18n/l10n.dart';
-import '../../../core/widgets/page.dart';
-import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/state_views.dart';
-import '../../../core/widgets/ui.dart';
+import '../../../core/widgets/design_system.dart';
 import '../data/grades_data.dart';
 import '../domain/grades.dart';
 import 'grade_widgets.dart';
@@ -48,7 +45,7 @@ class GradesScreen extends ConsumerWidget {
           title: l10n.noDisciplines,
         ),
         builder: (b) => [
-          _Summary(book: b),
+          GradebookSummary(book: b),
           const SizedBox(height: 4),
           for (final e in b.items) GradeCard(entry: e),
         ],
@@ -92,72 +89,4 @@ class GradesScreen extends ConsumerWidget {
       slivers: body,
     );
   }
-}
-
-class _Summary extends StatelessWidget {
-  const _Summary({required this.book});
-
-  final Gradebook book;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final p = AppPalette.of(context);
-    final avg = book.averageTotal;
-    return AppCard(
-      color: p.backgroundSecondary,
-      borderColor: Colors.transparent,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: _Stat(
-              value: avg == null ? '—' : formatScore(context, (avg * 10).roundToDouble() / 10),
-              label: l10n.averageTotal,
-            ),
-          ),
-          Container(width: 1, height: 40, color: p.border),
-          Expanded(
-            child: _Stat(
-              value: '${book.finished.length}/${book.items.length}',
-              label: l10n.finalsSet,
-            ),
-          ),
-          Container(width: 1, height: 40, color: p.border),
-          Expanded(
-            child: _Stat(
-              value: '${book.notAdmittedCount}',
-              label: l10n.noAdmissionShort,
-              color: book.notAdmittedCount > 0 ? p.error : null,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label, this.color});
-
-  final String value;
-  final String label;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(value, style: numberStyle(context, size: 22, color: color)),
-      ),
-      const SizedBox(height: 4),
-      Text(
-        label,
-        textAlign: TextAlign.center,
-        maxLines: 2,
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-    ],
-  );
 }

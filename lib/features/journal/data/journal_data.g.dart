@@ -63,6 +63,11 @@ _JournalStudentDto _$JournalStudentDtoFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, e as String),
           ) ??
           const <String, String>{},
+      workedOff:
+          (json['workedOff'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ) ??
+          const <String, String>{},
     );
 
 Map<String, dynamic> _$JournalStudentDtoToJson(_JournalStudentDto instance) =>
@@ -70,6 +75,7 @@ Map<String, dynamic> _$JournalStudentDtoToJson(_JournalStudentDto instance) =>
       'id': instance.id,
       'fio': instance.fio,
       'marks': instance.marks,
+      'workedOff': instance.workedOff,
     };
 
 _JournalDto _$JournalDtoFromJson(Map<String, dynamic> json) => _JournalDto(

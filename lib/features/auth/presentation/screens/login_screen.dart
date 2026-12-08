@@ -7,8 +7,7 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/errors/app_failure.dart';
 import '../../../../core/i18n/l10n.dart';
 import '../../../../core/widgets/failure_text.dart';
-import '../../../../core/widgets/skeleton.dart';
-import '../../../../core/widgets/ui.dart';
+import '../../../../core/widgets/design_system.dart';
 import '../../data/repository/auth_repository_impl.dart';
 import '../../domain/app_user.dart';
 import '../providers/auth_controller.dart';
@@ -169,10 +168,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                             const SizedBox(height: 28),
                             if (sessionExpired && _error == null) ...[
-                              _Notice(
+                              AppNotice(
                                 text: l10n.sessionExpired,
                                 icon: LucideIcons.clock,
-                                tone: StatusTone.warning,
+                                tone: StatusTone.neutral,
                               ),
                               const SizedBox(height: 16),
                             ],
@@ -261,15 +260,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               onFieldSubmitted: (_) => _submit(),
                             ),
                             AnimatedSize(
-                              duration: const Duration(milliseconds: 200),
+                              duration: AppMotion.normal,
                               child: _error == null
                                   ? const SizedBox(width: double.infinity)
                                   : Padding(
                                       padding: const EdgeInsets.only(top: 16),
-                                      child: _Notice(
+                                      child: AppNotice(
                                         text: failureText(context, _error!),
                                         icon: LucideIcons.circleAlert,
-                                        tone: StatusTone.error,
+                                        tone: StatusTone.alert,
                                       ),
                                     ),
                             ),
@@ -324,7 +323,7 @@ class _CaptchaBox extends StatelessWidget {
     final l10n = context.l10n;
     Widget image;
     if (loading && captcha == null) {
-      image = const ShimmerScope(child: SkeletonBox(height: 60, radius: 12));
+      image = const ShimmerScope(child: SkeletonBox(height: 60, radius: AppRadius.md));
     } else if (captcha == null) {
       image = Center(
         child: Text(
@@ -335,7 +334,7 @@ class _CaptchaBox extends StatelessWidget {
       );
     } else {
       image = ClipRRect(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: Image.memory(
           captcha!.image,
           height: 60,
@@ -353,12 +352,12 @@ class _CaptchaBox extends StatelessWidget {
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
               color: p.backgroundSecondary,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: p.border),
             ),
             child: AnimatedOpacity(
               opacity: loading ? 0.4 : 1,
-              duration: const Duration(milliseconds: 150),
+              duration: AppMotion.fast,
               child: image,
             ),
           ),
@@ -370,40 +369,6 @@ class _CaptchaBox extends StatelessWidget {
           onPressed: onRefresh,
         ),
       ],
-    );
-  }
-}
-
-class _Notice extends StatelessWidget {
-  const _Notice({required this.text, required this.icon, required this.tone});
-
-  final String text;
-  final IconData icon;
-  final StatusTone tone;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = AppPalette.of(context);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: tone.background(p),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, size: 20, color: tone.foreground(p)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              text,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: p.text),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
